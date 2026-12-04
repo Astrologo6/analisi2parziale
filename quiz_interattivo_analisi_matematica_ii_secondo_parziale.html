@@ -1,0 +1,3066 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analisi Matematica II – Test Interattivo Secondo Parziale (87 Domande)</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- KaTeX Official CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    /* Migliorie tipografiche e di scroll per formule KaTeX */
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.4rem 0;
+      margin: 0.65rem 0;
+    }
+    .katex {
+      font-size: 1.04em;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.7);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- TOP NAVBAR -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-700 text-white flex items-center justify-center font-bold text-lg shadow-md shrink-0">
+          ∫
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight truncate">
+            Analisi Matematica II <span class="text-brand-600 dark:text-brand-400">– II Parziale</span>
+          </h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 truncate">
+            87 Quesiti Verificati • Settimane 05–08 • Spiegazioni Complete
+          </p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher & Actions -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- Studio / Esame Pill -->
+        <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center border border-slate-200 dark:border-slate-700">
+          <button id="btnModeStudy" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-700 text-brand-600 dark:text-brand-300 shadow-sm">
+            Studio
+          </button>
+          <button id="btnModeExam" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+            Esame
+          </button>
+        </div>
+
+        <!-- Timer (visibile in modalità Esame) -->
+        <div id="examTimerBox" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300 font-mono text-xs sm:text-sm font-semibold">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="examTimerText">00:00</span>
+        </div>
+
+        <!-- Toggle Grid Mobile -->
+        <button id="btnToggleDrawer" type="button" title="Mappa Domande" class="lg:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button id="btnThemeToggle" type="button" title="Cambia tema chiaro/scuro" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-colors">
+          <svg id="iconSun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="iconMoon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra di avanzamento globale -->
+    <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 overflow-hidden">
+      <div id="topProgressBar" class="h-full bg-gradient-to-r from-brand-500 via-indigo-500 to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <!-- FILTER & SETTINGS BAR -->
+  <section class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col gap-3">
+      <!-- Topic Tabs -->
+      <div class="flex flex-wrap items-center gap-1.5" id="topicFilterGroup">
+        <button data-filter="all" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-all bg-brand-600 text-white shadow-sm">
+          Tutte (87)
+        </button>
+        <button data-filter="05" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-all bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+          Sett. 05: Fourier (20)
+        </button>
+        <button data-filter="06" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-all bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+          Sett. 06: Curve &amp; Superfici (19)
+        </button>
+        <button data-filter="07" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-all bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+          Sett. 07: Forme Diff. (27)
+        </button>
+        <button data-filter="08" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-all bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+          Sett. 08: EDO (21)
+        </button>
+        <button data-filter="modified" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-all bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70 hover:bg-amber-100 dark:hover:bg-amber-900/50">
+          Corrette / Sostituite PDF (<span id="modifiedCountBadge">0</span>)
+        </button>
+        <button data-filter="errors" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-all bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70 hover:bg-rose-100 dark:hover:bg-rose-900/50">
+          Solo Errori (<span id="errorCountBadge">0</span>)
+        </button>
+      </div>
+
+      <!-- Options & Stats Row -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-slate-100 dark:border-slate-800/80 text-xs">
+        <div class="flex flex-wrap items-center gap-4">
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none text-slate-600 dark:text-slate-300">
+            <input id="chkShuffleQuestions" type="checkbox" class="rounded text-brand-600 focus:ring-brand-500 border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" />
+            <span>Mescola domande</span>
+          </label>
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none text-slate-600 dark:text-slate-300">
+            <input id="chkShuffleOptions" type="checkbox" class="rounded text-brand-600 focus:ring-brand-500 border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" />
+            <span>Mescola opzioni</span>
+          </label>
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none text-slate-600 dark:text-slate-300">
+            <input id="chkShowModifiedBadge" type="checkbox" checked class="rounded text-brand-600 focus:ring-brand-500 border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" />
+            <span>Badge modifiche PDF</span>
+          </label>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div id="liveScorePill" class="flex items-center gap-2 font-medium text-slate-600 dark:text-slate-300">
+            <span class="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-semibold">
+              ✓ <span id="statCorrect">0</span>
+            </span>
+            <span>•</span>
+            <span class="inline-flex items-center gap-1 text-rose-600 dark:text-rose-400 font-semibold">
+              ✗ <span id="statWrong">0</span>
+            </span>
+            <span>•</span>
+            <span class="text-slate-500 dark:text-slate-400">
+              Risposte: <strong id="statAnswered" class="text-slate-800 dark:text-slate-200">0</strong>/<span id="statTotal">87</span>
+            </span>
+          </div>
+
+          <button id="btnChangelogModal" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-medium transition-colors">
+            Registro Modifiche PDF
+          </button>
+
+          <button id="btnResetProgress" type="button" class="px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/60 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 font-medium border border-rose-200 dark:border-rose-800/60 transition-colors">
+            Azzera
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+    <!-- LEFT / CENTER: QUESTION CARD & EXPLANATIONS -->
+    <div class="lg:col-span-8 flex flex-col gap-5">
+
+      <!-- Banner Risultati Esame (nascosto finché non si consegna) -->
+      <div id="examResultsBanner" class="hidden rounded-2xl bg-white dark:bg-slate-900 border-2 border-brand-500/40 shadow-lg p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 mb-2">
+              Esito Simulazione Esame
+            </span>
+            <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">
+              Voto stimato: <span id="examGradeOut" class="text-brand-600 dark:text-brand-400">--/30</span>
+            </h2>
+            <p id="examSummaryText" class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+              Hai risposto correttamente a 0 domande su 87.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="btnRestartExam" type="button" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition-colors">
+              Nuova Simulazione
+            </button>
+          </div>
+        </div>
+        <!-- Breakdown per settimana -->
+        <div id="examWeekBreakdown" class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4"></div>
+      </div>
+
+      <!-- Empty state se il filtro non ha risultati (es. Solo Errori con 0 errori) -->
+      <div id="emptyFilterState" class="hidden rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-10 text-center shadow-sm">
+        <div class="w-14 h-14 rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+          ✓
+        </div>
+        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Nessuna domanda in questo filtro</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-md mx-auto">
+          Non hai ancora commesso errori oppure non ci sono quesiti corrispondenti alla selezione attuale.
+        </p>
+        <button id="btnBackToAll" type="button" class="mt-5 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition-colors">
+          Torna a tutte le 87 domande
+        </button>
+      </div>
+
+      <!-- Active Question Card -->
+      <article id="questionCard" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden transition-all">
+        <!-- Card Header -->
+        <div class="px-5 sm:px-7 py-4 bg-slate-50/80 dark:bg-slate-800/40 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="qBadgeId" class="px-2.5 py-1 rounded-lg bg-brand-600 text-white font-mono text-xs font-bold tracking-wide">
+              S05-01
+            </span>
+            <span id="qBadgeWeek" class="px-2.5 py-1 rounded-lg bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold">
+              Settimana 05: Serie di Fourier
+            </span>
+            <span id="qBadgeModified" class="hidden px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 border border-amber-300/70 dark:border-amber-700/60 text-xs font-semibold">
+              ✎ Revisionata dal PDF
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span id="qPositionLabel" class="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400">
+              Domanda 1 di 87
+            </span>
+            <button id="btnFlagQuestion" type="button" title="Contrassegna per ripasso" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-amber-50 dark:hover:bg-amber-950/40 hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Note sulla modifica dal PDF (se presente e attiva) -->
+        <div id="qModifiedBanner" class="hidden px-5 sm:px-7 py-2.5 bg-amber-50/90 dark:bg-amber-950/40 border-b border-amber-200/80 dark:border-amber-800/60 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2">
+          <span class="font-bold shrink-0">Nota revisione:</span>
+          <span id="qModifiedText"></span>
+        </div>
+
+        <!-- Question Text -->
+        <div class="p-5 sm:p-7">
+          <div id="qText" class="text-base sm:text-lg font-medium leading-relaxed text-slate-900 dark:text-slate-100 mb-6">
+            <!-- Inserito via JS -->
+          </div>
+
+          <!-- Options Container -->
+          <div id="optionsContainer" class="flex flex-col gap-3">
+            <!-- Opzioni a, b, c, d generate via JS -->
+          </div>
+
+          <!-- Action Buttons under Options -->
+          <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <button id="btnPrev" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5">
+                ← Precedente
+              </button>
+              <button id="btnNext" type="button" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5">
+                Successiva →
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button id="btnShowExplanation" type="button" class="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs sm:text-sm font-semibold transition-colors">
+                Mostra spiegazione
+              </button>
+              <button id="btnSubmitExam" type="button" class="hidden px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition-colors">
+                Consegna Esame
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- DETAILED EXPLANATION PANEL -->
+      <section id="explanationPanel" class="hidden rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div id="explanationHeader" class="px-5 sm:px-7 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span id="explanationStatusIcon" class="w-7 h-7 rounded-lg flex items-center justify-center text-sm font-bold"></span>
+            <h3 id="explanationTitle" class="text-sm sm:text-base font-bold">Spiegazione e Analisi delle Risposte</h3>
+          </div>
+          <span id="correctAnswerPill" class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">
+            Risposta esatta: (c)
+          </span>
+        </div>
+
+        <div class="p-5 sm:p-7 flex flex-col gap-5">
+          <!-- Spiegazione Generale (Teorema / Procedimento) -->
+          <div class="rounded-xl bg-brand-50/70 dark:bg-brand-950/30 border border-brand-200/80 dark:border-brand-800/50 p-4 sm:p-5">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-300 mb-2">
+              Spiegazione Generale &amp; Svolgimento
+            </h4>
+            <div id="generalExplanationText" class="text-sm sm:text-[15px] leading-relaxed text-slate-800 dark:text-slate-200"></div>
+          </div>
+
+          <!-- Analisi puntuale di tutte e 4 le opzioni -->
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
+              Perché ogni singola opzione è giusta o sbagliata
+            </h4>
+            <div id="optionExplanationsList" class="grid grid-cols-1 gap-2.5">
+              <!-- Inserito via JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Keyboard Shortcuts Hint -->
+      <div class="hidden sm:flex items-center justify-between text-xs text-slate-400 dark:text-slate-500 px-1">
+        <span>Scorciatoie tastiera: <kbd class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 font-mono">A</kbd> <kbd class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 font-mono">B</kbd> <kbd class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 font-mono">C</kbd> <kbd class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 font-mono">D</kbd> per rispondere • <kbd class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 font-mono">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 font-mono">→</kbd> per navigare</span>
+        <span>Salvataggio automatico locale attivo</span>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDEBAR: QUESTION NAVIGATOR GRID -->
+    <aside id="navigatorSidebar" class="hidden lg:block lg:col-span-4 sticky top-20 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm p-5 max-h-[calc(100vh-6rem)] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-sm font-bold text-slate-900 dark:text-white">Mappa dei Quesiti</h2>
+        <button id="btnCloseDrawerMobile" type="button" class="lg:hidden text-xs font-semibold text-slate-500 hover:text-slate-800 dark:hover:text-white">
+          Chiudi ✕
+        </button>
+      </div>
+
+      <!-- Legenda -->
+      <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-600 dark:text-slate-400 mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
+        <div class="flex items-center gap-1.5">
+          <span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Corretta
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Errata
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="w-3 h-3 rounded bg-brand-500 inline-block"></span> Selezionata (Esame)
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="w-3 h-3 rounded border-2 border-amber-500 inline-block"></span> Contrassegnata
+        </div>
+      </div>
+
+      <!-- Griglia pulsanti -->
+      <div id="questionGrid" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-6 gap-1.5">
+        <!-- Popolato via JS -->
+      </div>
+    </aside>
+  </main>
+
+  <!-- MODAL: REGISTRO MODIFICHE PDF -->
+  <div id="changelogModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+            Registro delle Correzioni e Sostituzioni dal PDF Originale
+          </h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Tutte le 87 domande sono state mantenute; 15 quesiti sono stati ripuliti da refusi OCR, ambiguità o duplicazioni.
+          </p>
+        </div>
+        <button id="btnCloseChangelog" type="button" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+          ✕
+        </button>
+      </div>
+      <div id="changelogContent" class="p-6 overflow-y-auto space-y-3 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+        <!-- Popolato dinamicamente dai metadati delle domande modificate -->
+      </div>
+      <div class="px-6 py-3.5 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-800 flex justify-end">
+        <button id="btnCloseChangelogFooter" type="button" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold">
+          Ho capito
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFERMA AZIONE (al posto di confirm/alert) -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <h3 id="confirmModalTitle" class="text-lg font-bold text-slate-900 dark:text-white">Conferma</h3>
+      <p id="confirmModalBody" class="text-sm text-slate-600 dark:text-slate-400 mt-2"></p>
+      <div class="mt-6 flex justify-end gap-2.5">
+        <button id="btnConfirmCancel" type="button" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-sm font-semibold">
+          Annulla
+        </button>
+        <button id="btnConfirmOk" type="button" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold">
+          Conferma
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DATABASE COMPLETO DELLE 87 DOMANDE E LOGICA APPLICATIVA -->
+  <script>
+    const WEEK_LABELS = {
+      '05': 'Settimana 05: Serie di Fourier',
+      '06': 'Settimana 06: Curve e Superfici',
+      '07': 'Settimana 07: Forme Differenziali',
+      '08': 'Settimana 08: Equazioni Differenziali'
+    };
+
+    const QUESTIONS_DB = [
+      // ==========================================
+      // SETTIMANA 05: SERIE DI FOURIER (20 domande)
+      // ==========================================
+      {
+        id: 'S05-01',
+        week: '05',
+        number: 1,
+        question: 'La serie di Fourier della funzione $2\\pi$-periodica $f(x) = \\cos(x)$ è:',
+        options: [
+          { label: 'a', text: '$\\sin(x)$' },
+          { label: 'b', text: '$\\cos^2(x)$' },
+          { label: 'c', text: '$\\cos(x)$' },
+          { label: 'd', text: 'Nessuna delle precedenti' }
+        ],
+        correct: 'c',
+        generalExplanation: 'Poiché $\\cos(x)$ è già un polinomio trigonometrico di periodo $2\\pi$, la sua serie di Fourier coincide con la funzione stessa ($a_1 = 1$, mentre $a_0 = 0$, $a_n = 0$ per $n \\ge 2$ e $b_n = 0$ per ogni $n \\ge 1$).',
+        optionExplanations: {
+          a: 'Errata: $\\sin(x)$ è dispari, mentre $\\cos(x)$ è pari e ortogonale a $\\sin(x)$ su $[-\\pi,\\pi]$.',
+          b: 'Errata: $\\cos^2(x) = \\frac{1 + \\cos(2x)}{2}$ ha periodo $\\pi$ ed è una funzione diversa da $\\cos(x)$.',
+          c: 'Corretta: per ortogonalità della base trigonometrica, l\'unico coefficiente non nullo è $a_1 = 1$, quindi la serie coincide con $\\cos(x)$.',
+          d: 'Errata: la risposta corretta è la (c).'
+        },
+        modifiedNote: 'Corretto refuso OCR nel PDF originale: "2TT-periodica" → "$2\\pi$-periodica".'
+      },
+      {
+        id: 'S05-02',
+        week: '05',
+        number: 2,
+        question: 'Il periodo minimo della funzione $f(x) = \\sin(3x+4) + \\cos(x)$ è:',
+        options: [
+          { label: 'a', text: '$\\pi$' },
+          { label: 'b', text: '$\\frac{3}{4}\\pi$' },
+          { label: 'c', text: '$2\\pi$' },
+          { label: 'd', text: '$\\frac{4}{3}\\pi$' }
+        ],
+        correct: 'c',
+        generalExplanation: 'Il primo addendo $\\sin(3x+4)$ ha periodo minimo $T_1 = \\frac{2\\pi}{3}$ (la traslazione $+4$ non altera il periodo), mentre $\\cos(x)$ ha periodo minimo $T_2 = 2\\pi$. Poiché il rapporto $T_2 / T_1 = 3 \\in \\mathbb{Q}$, la somma è periodica di periodo minimo $\\operatorname{mcm}\\left(\\frac{2\\pi}{3}, 2\\pi\\right) = 2\\pi$.',
+        optionExplanations: {
+          a: 'Errata: $f(x+\\pi) = \\sin(3x+4+3\\pi) + \\cos(x+\\pi) = -\\sin(3x+4) - \\cos(x) = -f(x) \\neq f(x)$.',
+          b: 'Errata: confonde il fattore di pulsazione $3$ e lo sfasamento $4$.',
+          c: 'Corretta: $\\operatorname{mcm}(2\\pi/3, 2\\pi) = 2\\pi$ è il più piccolo numero positivo multiplo intero di entrambi i periodi.',
+          d: 'Errata: $\\frac{4}{3}\\pi$ è multiplo di $\\frac{2}{3}\\pi$, ma $\\cos(x + \\frac{4}{3}\\pi) \\neq \\cos(x)$.'
+        }
+      },
+      {
+        id: 'S05-03',
+        week: '05',
+        number: 3,
+        question: 'Il periodo minimo della funzione $f(x) = \\cos(x+3)$ è:',
+        options: [
+          { label: 'a', text: '$2\\pi$' },
+          { label: 'b', text: '$\\pi$' },
+          { label: 'c', text: '$3$' },
+          { label: 'd', text: 'Non esiste (la funzione non è periodica)' }
+        ],
+        correct: 'a',
+        generalExplanation: 'Aggiungere una costante all\'argomento ($x \\mapsto x+3$) corrisponde a una traslazione orizzontale rigida del grafico di $\\cos(x)$, che non modifica la distanza tra due massimi consecutivi.',
+        optionExplanations: {
+          a: 'Corretta: $\\cos((x+2\\pi)+3) = \\cos(x+3+2\\pi) = \\cos(x+3)$ e nessun $T \\in (0, 2\\pi)$ soddisfa la condizione.',
+          b: 'Errata: $\\cos(x+\\pi+3) = -\\cos(x+3) \\neq \\cos(x+3)$.',
+          c: 'Errata: $3$ è lo sfasamento (fase iniziale), non il periodo della funzione.',
+          d: 'Errata: la funzione è periodica con lo stesso periodo di $\\cos(x)$.'
+        }
+      },
+      {
+        id: 'S05-04',
+        week: '05',
+        number: 4,
+        question: 'Il periodo minimo della funzione $f(x) = \\sin(x^2)$ è:',
+        options: [
+          { label: 'a', text: '$\\pi$' },
+          { label: 'b', text: '$2\\pi$' },
+          { label: 'c', text: 'Non esiste (la funzione non è periodica)' },
+          { label: 'd', text: '$-\\pi$' }
+        ],
+        correct: 'c',
+        generalExplanation: 'Affinché esista $T > 0$ tale che $\\sin((x+T)^2) = \\sin(x^2)$ per ogni $x \\in \\mathbb{R}$, gli zeri della funzione dovrebbero essere equispaziati. Invece gli zeri positivi sono $x_k = \\sqrt{k\\pi}$ e la distanza $x_{k+1} - x_k = \\sqrt{(k+1)\\pi} - \\sqrt{k\\pi} \\to 0$ per $k \\to +\\infty$ (le oscillazioni diventano sempre più fitte).',
+        optionExplanations: {
+          a: 'Errata: $\\sin((x+\\pi)^2) = \\sin(x^2 + 2\\pi x + \\pi^2) \\neq \\sin(x^2)$.',
+          b: 'Errata: $2\\pi$ è il periodo di $\\sin(x)$, non di $\\sin(x^2)$.',
+          c: 'Corretta: la funzione non ammette alcun periodo $T > 0$.',
+          d: 'Errata: per definizione il periodo deve essere strettamente positivo ($T > 0$), e comunque la funzione non è periodica.'
+        }
+      },
+      {
+        id: 'S05-05',
+        week: '05',
+        number: 5,
+        question: 'Data la serie di Fourier $\\frac{a_0}{2} + \\sum_{n=1}^{\\infty} \\left[a_n \\cos(nx) + b_n \\sin(nx)\\right]$ della funzione $f(x) = e^x$, prolungata in modo periodico al di fuori di $[-\\pi, \\pi)$. Il rapporto $\\frac{a_0}{b_1}$ vale:',
+        options: [
+          { label: 'a', text: '$0$' },
+          { label: 'b', text: '$e^2$' },
+          { label: 'c', text: '$2$' },
+          { label: 'd', text: '$e^{-x}$' }
+        ],
+        correct: 'c',
+        generalExplanation: 'Calcoliamo $a_0$ e $b_1$: $$a_0 = \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} e^x\\,dx = \\frac{e^\\pi - e^{-\\pi}}{\\pi}$$ Integrando due volte per parti (o usando $\\int e^x\\sin x\\,dx = \\frac{e^x}{2}(\\sin x - \\cos x)$): $$b_1 = \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} e^x\\sin x\\,dx = \\frac{1}{\\pi}\\left[\\frac{e^x}{2}(\\sin x - \\cos x)\\right]_{-\\pi}^{\\pi} = \\frac{1}{\\pi}\\left(\\frac{e^\\pi}{2} - \\frac{e^{-\\pi}}{2}\\right) = \\frac{e^\\pi - e^{-\\pi}}{2\\pi}$$ Pertanto $\\frac{a_0}{b_1} = \\frac{(e^\\pi - e^{-\\pi})/\\pi}{(e^\\pi - e^{-\\pi})/(2\\pi)} = 2$.',
+        optionExplanations: {
+          a: 'Errata: $a_0 = \\frac{2\\sinh\\pi}{\\pi} \\neq 0$ perché $e^x > 0$ ovunque.',
+          b: 'Errata: i fattori esponenziali $e^\\pi - e^{-\\pi}$ si semplificano nel rapporto.',
+          c: 'Corretta: $a_0$ è esattamente il doppio di $b_1$, quindi $a_0/b_1 = 2$.',
+          d: 'Errata: i coefficienti di Fourier sono costanti numeriche, non dipendono dalla variabile $x$.'
+        },
+        modifiedNote: 'Ripulita formattazione LaTeX corrotta dall\'OCR nel PDF originale.'
+      },
+      {
+        id: 'S05-06',
+        week: '05',
+        number: 6,
+        question: 'Sia $T > 0$. Una funzione $f: \\mathbb{R} \\to \\mathbb{R}$ si dice $T$-periodica se:',
+        options: [
+          { label: 'a', text: '$\\exists x \\in \\mathbb{R} : f(x+T) = f(x)$' },
+          { label: 'b', text: '$\\forall x \\in \\mathbb{R} : f(x+T) = f(x)$' },
+          { label: 'c', text: '$\\exists x \\in \\mathbb{R} : f(T) = f(x)$' },
+          { label: 'd', text: '$\\forall x \\in \\mathbb{R} : f(x+T) = -f(x)$' }
+        ],
+        correct: 'b',
+        generalExplanation: 'La periodicità è una proprietà globale che deve valere in ogni punto del dominio $\\mathbb{R}$, non solo in un singolo punto.',
+        optionExplanations: {
+          a: 'Errata: il quantificatore esistenziale $\\exists$ è troppo debole (basterebbe un solo punto $x$ in cui la funzione riprende lo stesso valore).',
+          b: 'Corretta: è la definizione esatta di funzione $T$-periodica.',
+          c: 'Errata: non esprime una traslazione periodica.',
+          d: 'Errata: questa è la condizione di antiperiodicità (che implica $2T$-periodicità, non $T$-periodicità).'
+        }
+      },
+      {
+        id: 'S05-07',
+        week: '05',
+        number: 7,
+        question: 'Il coefficiente $a_0$ della serie di Fourier di una funzione $2\\pi$-periodica integrabile si definisce come:',
+        options: [
+          { label: 'a', text: '$\\frac{2}{\\pi}\\int_0^1 f(x)\\,dx$' },
+          { label: 'b', text: '$\\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} f(x)\\,dx$' },
+          { label: 'c', text: '$\\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} f(x)\\cos(nx)\\,dx$' },
+          { label: 'd', text: '$\\frac{1}{\\pi}\\int_{-2\\pi}^{2\\pi} f(x)\\,dx$' }
+        ],
+        correct: 'b',
+        generalExplanation: 'Nella convenzione in cui il termine costante della serie di Fourier è scritto come $\\frac{a_0}{2}$, il valore medio di $f$ su $[-\\pi,\\pi]$ è $\\frac{a_0}{2} = \\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi} f(x)\\,dx$, da cui $a_0 = \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} f(x)\\,dx$.',
+        optionExplanations: {
+          a: 'Errata: gli estremi $[0,1]$ e il fattore $2/\\pi$ non corrispondono al periodo $2\\pi$.',
+          b: 'Corretta: pone $n=0$ nella formula generale $a_n = \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} f(x)\\cos(nx)\\,dx$.',
+          c: 'Errata: questa è la formula per il generico coefficiente $a_n$ (con $n \\ge 1$).',
+          d: 'Errata: integra su due periodi $[-2\\pi, 2\\pi]$ dividendo solo per $\\pi$ invece che per $2\\pi$.'
+        },
+        modifiedNote: 'Corretto refuso nel PDF originale: "2-periodica" → "$2\\pi$-periodica".'
+      },
+      {
+        id: 'S05-08',
+        week: '05',
+        number: 8,
+        question: 'Quale delle seguenti disuguaglianze rappresenta la disuguaglianza di Bessel per una funzione $2\\pi$-periodica in $L^2(-\\pi,\\pi)$?',
+        options: [
+          { label: 'a', text: '$\\frac{a_0^2}{2} + \\sum_{n=1}^{\\infty} (a_n^2 + b_n^2) \\ge \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} f^2(x)\\,dx$' },
+          { label: 'b', text: '$\\sum_{n=1}^{\\infty} (a_n^2 + b_n^2) \\le \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} f^2(x)\\,dx$' },
+          { label: 'c', text: '$\\frac{a_0^2}{2} + \\sum_{n=1}^{\\infty} (a_n^2 + b_n^2) \\le \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} f^2(x)\\,dx$' },
+          { label: 'd', text: '$\\frac{a_0^2}{2} + \\sum_{n=1}^{\\infty} (a_n^2 + b_n^2) \\le \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} f(x)\\,dx$' }
+        ],
+        correct: 'c',
+        generalExplanation: 'Dalla non negatività della norma dello scarto $\\|f - S_N(f)\\|_{L^2}^2 \\ge 0$ segue che la somma dei quadrati delle proiezioni ortogonali non può mai superare la norma quadratica della funzione (identità di Parseval quando vale l\'uguaglianza).',
+        optionExplanations: {
+          a: 'Errata: il verso della disuguaglianza è invertito ($\\ge$ invece di $\\le$).',
+          b: 'Errata: manca il contributo del termine costante $\\frac{a_0^2}{2}$.',
+          c: 'Corretta: è la disuguaglianza di Bessel completa.',
+          d: 'Errata: a destra compare $f(x)$ invece del quadrato $f^2(x)$.'
+        },
+        modifiedNote: 'Ripulita formattazione LaTeX corrotta dall\'OCR nel PDF originale.'
+      },
+      {
+        id: 'S05-09',
+        week: '05',
+        number: 9,
+        question: 'Data una funzione $f$ regolare a tratti e $2\\pi$-periodica, la sua serie di Fourier converge puntualmente a $f(x)$:',
+        options: [
+          { label: 'a', text: 'Mai' },
+          { label: 'b', text: 'Nei punti dove $f$ è discontinua' },
+          { label: 'c', text: 'Nei punti dove $f$ è continua' },
+          { label: 'd', text: 'Nessuna delle precedenti' }
+        ],
+        correct: 'c',
+        generalExplanation: 'Per il teorema di convergenza puntuale di Dirichlet, se $f$ è $2\\pi$-periodica e regolare a tratti, la sua serie di Fourier converge in ogni punto $x \\in \\mathbb{R}$ al valore $\\frac{f(x^+) + f(x^-)}{2}$. Nei punti in cui $f$ è continua si ha $f(x^+) = f(x^-) = f(x)$, dunque la somma coincide con $f(x)$.',
+        optionExplanations: {
+          a: 'Errata: la regolarità a tratti garantisce la convergenza puntuale ovunque.',
+          b: 'Errata: nei punti di discontinuità di prima specie converge alla semisomma dei limiti destro e sinistro, che in generale differisce da $f(x)$.',
+          c: 'Corretta: dove $f$ è continua la semisomma dei limiti destro e sinistro coincide con $f(x)$.',
+          d: 'Errata: la risposta corretta è la (c).'
+        },
+        modifiedNote: 'Corretto refuso OCR nel PDF originale: "2 -periodica" → "$2\\pi$-periodica".'
+      },
+      {
+        id: 'S05-10',
+        week: '05',
+        number: 10,
+        question: 'Data una funzione $f$ $T$-periodica e regolare a tratti, quale delle seguenti affermazioni sulla convergenza della sua serie di Fourier è FALSA?',
+        options: [
+          { label: 'a', text: 'Converge alla media del limite destro e sinistro di $f$ nei punti in cui $f$ non è continua' },
+          { label: 'b', text: 'La regolarità a tratti e la continuità di $f$ sono condizioni sufficienti per la convergenza (anche uniforme)' },
+          { label: 'c', text: 'Converge se e solo se $f$ è continua' },
+          { label: 'd', text: 'La serie converge puntualmente a $f$ nei punti in cui $f$ è continua' }
+        ],
+        correct: 'c',
+        generalExplanation: 'La continuità non è affatto una condizione necessaria per la convergenza della serie di Fourier: funzioni regolari a tratti con discontinuità a salto (come l\'onda quadra o il dente di sega) hanno serie di Fourier convergenti in ogni punto.',
+        optionExplanations: {
+          a: 'Vero: è il contenuto del teorema di Dirichlet nei punti di salto.',
+          b: 'Vero: se $f$ è continua ovunque su $\\mathbb{R}$ (quindi anche negli estremi del periodo) e regolare a tratti, la serie converge totalmente e uniformemente a $f$.',
+          c: 'Falso (risposta corretta): la serie converge anche quando $f$ presenta discontinuità a salto.',
+          d: 'Vero: è il caso particolare del teorema di Dirichlet nei punti di continuità.'
+        },
+        modifiedNote: 'Precisata esplicitamente l\'ipotesi di regolarità a tratti nel testo.'
+      },
+      {
+        id: 'S05-11',
+        week: '05',
+        number: 11,
+        question: 'Una funzione $f$ si dice regolare a tratti su un intervallo $[a,b]$ se è:',
+        options: [
+          { label: 'a', text: 'Continua a tratti e $C^1$ a tratti' },
+          { label: 'b', text: 'Continua' },
+          { label: 'c', text: '$C^0$' },
+          { label: 'd', text: 'Limitata' }
+        ],
+        correct: 'a',
+        generalExplanation: 'Una funzione è regolare a tratti se esiste una suddivisione finita dell\'intervallo tale che, su ciascun sottointervallo aperto, $f$ sia derivabile con derivata continua ($C^1$ a tratti) ed esistano finiti i limiti destro e sinistro sia di $f$ che di $f\'$ agli estremi (quindi continua a tratti e $C^1$ a tratti).',
+        optionExplanations: {
+          a: 'Corretta: è la definizione standard di funzione regolare a tratti.',
+          b: 'Errata: la sola continuità non basta per la convergenza puntuale della serie di Fourier (esistono funzioni continue la cui serie diverge in un punto).',
+          c: 'Errata: $C^0$ è sinonimo di continua, non include la derivabilità a tratti.',
+          d: 'Errata: una funzione limitata può non essere nemmeno integrabile secondo Riemann (es. funzione di Dirichlet).'
+        }
+      },
+      {
+        id: 'S05-12',
+        week: '05',
+        number: 12,
+        question: 'Data una funzione $f$ $2\\pi$-periodica e regolare a tratti, quale delle seguenti affermazioni, riguardo alla sua serie di Fourier, è FALSA?',
+        options: [
+          { label: 'a', text: 'Se $f$ è continua in un intervallo chiuso $[a,b]$, allora la serie converge totalmente a $f$ su $[a,b]$' },
+          { label: 'b', text: 'La serie converge uniformemente in ogni intervallo chiuso e limitato $[a,b]$ in cui $f$ è continua' },
+          { label: 'c', text: 'Se $f$ è continua vale $\\frac{a_0^2}{2} + \\sum_{n=1}^{\\infty}(a_n^2 + b_n^2) = \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} f^2(x)\\,dx$' },
+          { label: 'd', text: 'Nessuna delle precedenti' }
+        ],
+        correct: 'a',
+        generalExplanation: 'Se $f$ ha una discontinuità a salto fuori da $[a,b]$ (es. dente di sega $f(x) = \\frac{\\pi-x}{2} = \\sum_{n=1}^\\infty \\frac{\\sin(nx)}{n}$), su un intervallo chiuso $[a,b]$ lontano dal salto la serie converge uniformemente (teorema di Dirichlet locale), ma NON totalmente: i coefficienti decadono solo come $1/n$ e $\\sum_{n=1}^\\infty \\sup_{x \\in [a,b]} \\frac{|\\sin(nx)|}{n} = +\\infty$. La convergenza totale richiede la continuità globale su tutto $\\mathbb{R}$.',
+        optionExplanations: {
+          a: 'Falso (risposta corretta): la continuità locale su $[a,b]$ garantisce la convergenza uniforme, non quella totale.',
+          b: 'Vero: teorema di convergenza uniforme di Dirichlet sui compatti contenuti negli intervalli di continuità.',
+          c: 'Vero: l\'identità di Parseval vale per ogni funzione regolare a tratti (a maggior ragione se continua).',
+          d: 'Falso: l\'affermazione (a) è falsa.'
+        },
+        modifiedNote: 'Corretto refuso OCR ("2-periodica" → "$2\\pi$-periodica") e chiarito l\'intervallo chiuso $[a,b]$.'
+      },
+      {
+        id: 'S05-13',
+        week: '05',
+        number: 13,
+        question: 'Sia $f(x)$ una funzione integrabile sull\'intervallo $[-\\pi, \\pi]$ e siano $a_k$ e $b_k$ i suoi coefficienti di Fourier. Cosa si può affermare con certezza sul comportamento di tali coefficienti al crescere di $k$?',
+        options: [
+          { label: 'a', text: '$\\lim_{k\\to\\infty} a_k = 0$ e $\\lim_{k\\to\\infty} b_k = 0$' },
+          { label: 'b', text: '$\\lim_{k\\to\\infty} a_k = +\\infty$ e $\\lim_{k\\to\\infty} b_k = +\\infty$' },
+          { label: 'c', text: 'I coefficienti $a_k$ e $b_k$ sono tutti nulli per $k$ sufficientemente grande ($a_k = b_k = 0$ per $k > N$)' },
+          { label: 'd', text: '$\\lim_{k\\to\\infty} a_k = 1$ e $\\lim_{k\\to\\infty} b_k = 1$' }
+        ],
+        correct: 'a',
+        generalExplanation: 'Per il Lemma di Riemann-Lebesgue, se $f \\in L^1(-\\pi,\\pi)$, le oscillazioni sempre più rapide di $\\cos(kx)$ e $\\sin(kx)$ cancellano l\'integrale al limite $k \\to \\infty$, imponendo che entrambi i coefficienti tendano a $0$.',
+        optionExplanations: {
+          a: 'Corretta: è l\'enunciato del Lemma di Riemann-Lebesgue.',
+          b: 'Errata: se divergessero, la serie non potrebbe convergere nemmeno in media quadratica.',
+          c: 'Errata: accade solo per i polinomi trigonometrici, non per una generica funzione integrabile.',
+          d: 'Errata: se i coefficienti tendessero a $1$, il termine generale della serie non sarebbe nemmeno infinitesimo.'
+        },
+        modifiedNote: 'Ripuliti simboli corrotti OCR sui pedici $a_k, b_k$.'
+      },
+      {
+        id: 'S05-14',
+        week: '05',
+        number: 14,
+        question: 'Sia $f:[-\\pi,\\pi] \\to \\mathbb{R}$ una funzione Riemann-integrabile tale che $f(-x) = -f(x)$ per ogni $x \\in [-\\pi,\\pi]$, e sia $\\frac{a_0}{2} + \\sum_{n=1}^{\\infty} \\left[a_n \\cos(nx) + b_n \\sin(nx)\\right]$ la sua serie di Fourier. Quale delle seguenti affermazioni è sempre vera?',
+        options: [
+          { label: 'a', text: 'Tutti i coefficienti $b_n$ sono nulli ($b_n = 0$ per ogni $n \\ge 1$), perché $\\sin(nx)$ è una funzione dispari' },
+          { label: 'b', text: 'Tutti i coefficienti $a_n$ sono nulli ($a_n = 0$ per ogni $n \\ge 0$), perché il prodotto $f(x)\\cos(nx)$ è una funzione dispari integrata su un intervallo simmetrico' },
+          { label: 'c', text: 'La serie di Fourier converge uniformemente a $f(x)$ su tutto $[-\\pi,\\pi]$, perché la simmetria dispari elimina i salti agli estremi dell\'intervallo' },
+          { label: 'd', text: 'Il coefficiente $a_0$ è strettamente positivo, mentre $a_n = 0$ per ogni $n \\ge 1$' }
+        ],
+        correct: 'b',
+        generalExplanation: 'Essendo $f$ dispari e $\\cos(nx)$ pari (incluso $\\cos(0\\cdot x) = 1$), il prodotto $f(x)\\cos(nx)$ è dispari per ogni $n \\ge 0$; l\'integrale di una funzione dispari su $[-\\pi,\\pi]$ è sempre nullo.',
+        optionExplanations: {
+          a: 'Errata: il prodotto di due funzioni dispari ($f(x)\\sin(nx)$) è pari, quindi i $b_n$ in generale non sono nulli.',
+          b: 'Corretta: $a_n = \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} f(x)\\cos(nx)\\,dx = 0$ per ogni $n \\ge 0$.',
+          c: 'Errata: se $f(\\pi^-) \\neq 0$, il prolungamento periodico ha un salto di ampiezza $2f(\\pi^-)$ in $x = \\pm\\pi$ (es. $f(x)=x$), impedendo la convergenza uniforme.',
+          d: 'Errata: anche $a_0 = \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} f(x)\\,dx = 0$ perché $f$ è dispari.'
+        },
+        modifiedNote: 'Ripulita formattazione LaTeX corrotta dall\'OCR nel PDF originale.'
+      },
+      {
+        id: 'S05-15',
+        week: '05',
+        number: 15,
+        question: 'Sia $f(x) = 4 + 3\\cos(2x)$ definita sull\'intervallo $[-\\pi,\\pi]$ e prolungata per periodicità su tutto $\\mathbb{R}$. Quali sono i valori dei coefficienti $a_0$, $a_2$ e $b_2$ della sua serie di Fourier $\\frac{a_0}{2} + \\sum_{n=1}^{\\infty} \\left[a_n \\cos(nx) + b_n \\sin(nx)\\right]$?',
+        options: [
+          { label: 'a', text: '$a_0 = 4, \\; a_2 = 3, \\; b_2 = 0$' },
+          { label: 'b', text: '$a_0 = 8, \\; a_2 = 3, \\; b_2 = 0$' },
+          { label: 'c', text: '$a_0 = 8, \\; a_2 = 0, \\; b_2 = 3$' },
+          { label: 'd', text: '$a_0 = 4, \\; a_2 = 0, \\; b_2 = 3$' }
+        ],
+        correct: 'b',
+        generalExplanation: 'Confrontando direttamente $4 + 3\\cos(2x)$ con $\\frac{a_0}{2} + \\sum_{n=1}^{\\infty} [a_n \\cos(nx) + b_n \\sin(nx)]$, per unicità dello sviluppo in serie di Fourier si ricava $\\frac{a_0}{2} = 4 \\implies a_0 = 8$, $a_2 = 3$ e $b_2 = 0$.',
+        optionExplanations: {
+          a: 'Errata: dimentica che il termine costante nella serie è $\\frac{a_0}{2}$, non $a_0$.',
+          b: 'Corretta: $\\frac{a_0}{2} = 4 \\implies a_0 = 8$, mentre il coefficiente di $\\cos(2x)$ è $a_2 = 3$ e quello di $\\sin(2x)$ è $b_2 = 0$.',
+          c: 'Errata: scambia tra loro i coefficienti $a_2$ e $b_2$.',
+          d: 'Errata: contiene entrambi gli errori delle opzioni (a) e (c).'
+        },
+        modifiedNote: 'Ripulita formattazione LaTeX corrotta dall\'OCR nel PDF originale.'
+      },
+      {
+        id: 'S05-16',
+        week: '05',
+        number: 16,
+        question: 'Quale delle seguenti affermazioni riguardo la serie di Fourier $\\frac{a_0}{2} + \\sum_{n=1}^{\\infty} \\left[a_n \\cos(nx) + b_n \\sin(nx)\\right]$ di una funzione $f$ $2\\pi$-periodica integrabile NON è corretta?',
+        options: [
+          { label: 'a', text: '$\\frac{a_0}{2}$ è il valore medio di $f$ sul periodo' },
+          { label: 'b', text: '$b_n = 0$ se $f$ è pari' },
+          { label: 'c', text: '$a_0 = a_n = 0$ se $f$ è pari' },
+          { label: 'd', text: '$a_n = 0$ se $f$ è dispari' }
+        ],
+        correct: 'c',
+        generalExplanation: 'Se $f$ è pari, si annullano i coefficienti $b_n$ legati ai seni (che sono dispari), mentre sopravvivono in generale i coefficienti $a_0$ e $a_n$ legati ai coseni.',
+        optionExplanations: {
+          a: 'Vero: $\\frac{a_0}{2} = \\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi} f(x)\\,dx$ è proprio la media integrale sul periodo.',
+          b: 'Vero: se $f$ è pari, $f(x)\\sin(nx)$ è dispari, dunque $b_n = 0$.',
+          c: 'Falso (risposta corretta): $a_0 = a_n = 0$ vale quando $f$ è dispari, non quando $f$ è pari.',
+          d: 'Vero: se $f$ è dispari, $f(x)\\cos(nx)$ è dispari, quindi $a_n = 0$.'
+        },
+        modifiedNote: 'Precisato il periodo $2\\pi$ coerente con l\'espressione $\\cos(nx), \\sin(nx)$.'
+      },
+      {
+        id: 'S05-17',
+        week: '05',
+        number: 17,
+        question: 'Sia $f$ una funzione periodica pari di periodo $T = 2\\pi$. Allora la sua serie di Fourier sarà:',
+        options: [
+          { label: 'a', text: 'Formata solo da coefficienti $a_n$ (incluso $a_0$)' },
+          { label: 'b', text: 'Formata solo da coefficienti $b_n$' },
+          { label: 'c', text: 'Formata sia da coefficienti $a_n$ che $b_n$' },
+          { label: 'd', text: 'Identicamente nulla' }
+        ],
+        correct: 'a',
+        generalExplanation: 'Una funzione pari è combinazione lineare delle sole funzioni pari della base trigonometrica ($1$ e $\\cos(nx)$), quindi tutti i coefficienti $b_n$ dei termini dispari $\\sin(nx)$ sono nulli.',
+        optionExplanations: {
+          a: 'Corretta: $b_n = 0$ per ogni $n \\ge 1$, quindi rimangono solo i termini $a_0/2$ e $a_n\\cos(nx)$.',
+          b: 'Errata: questo accade per le funzioni dispari, non per quelle pari.',
+          c: 'Errata: i coefficienti $b_n$ sono tutti nulli per simmetria.',
+          d: 'Errata: accade solo se $f = 0$ quasi ovunque.'
+        },
+        modifiedNote: 'Precisato "incluso $a_0$" nell\'opzione (a).'
+      },
+      {
+        id: 'S05-18',
+        week: '05',
+        number: 18,
+        question: 'Prese le funzioni $\\cos(x)$, $\\sin(x)$ e $1$ nello spazio vettoriale $V$ delle funzioni $2\\pi$-periodiche e continue a tratti dotato del prodotto scalare $\\langle f, g \\rangle = \\int_{-\\pi}^{\\pi} f(x)g(x)\\,dx$, quale delle seguenti affermazioni è vera?',
+        options: [
+          { label: 'a', text: 'Solo $\\sin(x)$ e $\\cos(x)$ sono ortogonali fra loro' },
+          { label: 'b', text: 'Sono tutte ortogonali e ortonormali' },
+          { label: 'c', text: 'Non sono legate in alcun modo' },
+          { label: 'd', text: 'Sono ortogonali tra loro ma non tutte ortonormali' }
+        ],
+        correct: 'd',
+        generalExplanation: 'Gli integrali misti su $[-\\pi,\\pi]$ sono tutti nulli: $\\int_{-\\pi}^{\\pi} 1\\cdot\\cos x\\,dx = 0$, $\\int_{-\\pi}^{\\pi} 1\\cdot\\sin x\\,dx = 0$ e $\\int_{-\\pi}^{\\pi} \\cos x\\sin x\\,dx = 0$. Tuttavia le loro norme non sono uguali a $1$: $\\|1\\| = \\sqrt{2\\pi}$, $\\|\\cos x\\| = \\sqrt{\\pi}$ e $\\|\\sin x\\| = \\sqrt{\\pi}$.',
+        optionExplanations: {
+          a: 'Errata: anche la funzione costante $1$ è ortogonale sia a $\\sin(x)$ sia a $\\cos(x)$ su $[-\\pi,\\pi]$.',
+          b: 'Errata: non sono normalizzate a norma unitaria.',
+          c: 'Errata: formano un sistema ortogonale di $V$.',
+          d: 'Corretta: sono a due a due ortogonali, ma nessuna delle tre ha norma $1$ rispetto al prodotto scalare integrale standard.'
+        }
+      },
+      {
+        id: 'S05-19',
+        week: '05',
+        number: 19,
+        question: 'Data una funzione $f$ $T$-periodica integrabile, qual è l\'espressione corretta dei coefficienti di Fourier $a_k$ (per $k \\ge 1$)?',
+        options: [
+          { label: 'a', text: '$\\frac{1}{T}\\int_0^T f(x)\\cos\\left(\\frac{2\\pi}{T}kx\\right)\\,dx$' },
+          { label: 'b', text: '$\\frac{2}{T}\\int_0^T f(x)\\cos\\left(\\frac{2\\pi}{T}kx\\right)\\,dx$' },
+          { label: 'c', text: '$\\frac{2}{T}\\int_0^T f(x)\\sin\\left(\\frac{2\\pi}{T}kx\\right)\\,dx$' },
+          { label: 'd', text: '$\\frac{1}{\\pi}\\int_0^T f(x)\\cos\\left(\\frac{2\\pi}{T}kx\\right)\\,dx$' }
+        ],
+        correct: 'b',
+        generalExplanation: 'Poiché $\\int_0^T \\cos^2\\left(\\frac{2\\pi}{T}kx\\right)\\,dx = \\frac{T}{2}$ per ogni $k \\ge 1$, dividendo la proiezione $\\langle f, \\cos(\\frac{2\\pi}{T}kx)\\rangle$ per $\\frac{T}{2}$ si ottiene il fattore $\\frac{2}{T}$.',
+        optionExplanations: {
+          a: 'Errata: manca un fattore $2$ (infatti $1/T$ restituisce $\\frac{a_0}{2}$ per $k=0$, mentre per $a_k$ serve $2/T$).',
+          b: 'Corretta: normalizza esattamente la norma quadratica di $\\cos\\left(\\frac{2\\pi}{T}kx\\right)$ su $[0,T]$.',
+          c: 'Errata: questa è la formula per i coefficienti $b_k$, non per $a_k$.',
+          d: 'Errata: usa $\\pi$ al denominatore invece del semiperiodo $T/2$.'
+        }
+      },
+      {
+        id: 'S05-20',
+        week: '05',
+        number: 20,
+        question: 'Quali sono le ipotesi classiche sotto cui è valida l\'identità di Parseval per una funzione $f$?',
+        options: [
+          { label: 'a', text: '$f$ deve essere regolare a tratti e $T$-periodica (con $T > 0$)' },
+          { label: 'b', text: '$f$ deve essere regolare a tratti, continua e $T$-periodica (con $T > 0$)' },
+          { label: 'c', text: '$f$ deve essere $T$-periodica (con $T > 0$), anche non integrabile' },
+          { label: 'd', text: 'L\'identità è sempre valida per qualsiasi funzione reale' }
+        ],
+        correct: 'a',
+        generalExplanation: 'Il sistema trigonometrico è completo in $L^2(0,T)$: l\'identità di Parseval vale per ogni funzione $T$-periodica a quadrato integrabile, e in particolare per ogni funzione $T$-periodica regolare a tratti, senza alcuna ipotesi di continuità.',
+        optionExplanations: {
+          a: 'Corretta: la regolarità a tratti su un periodo garantisce $f \\in L^2(0,T)$ e quindi la validità dell\'identità di Parseval.',
+          b: 'Errata: la continuità è un\'ipotesi superflua (Parseval vale anche per onde quadre o denti di sega discontinui).',
+          c: 'Errata: se $f$ non è integrabile (es. $f(x) = 1/x$ su $(0,T)$), i coefficienti di Fourier non sono nemmeno definiti.',
+          d: 'Errata: senza periodicità e integrabilità quadratica l\'identità non ha senso.'
+        }
+      },
+
+      // ==========================================
+      // SETTIMANA 06: CURVE E SUPERFICI (19 domande)
+      // ==========================================
+      {
+        id: 'S06-01',
+        week: '06',
+        number: 1,
+        question: 'Una parametrizzazione di una curva $P: I \\subset \\mathbb{R} \\to \\mathbb{R}^m$ si dice regolare se è:',
+        options: [
+          { label: 'a', text: '$C^1(I)$ e $\\forall t \\in I, \\; P\'(t) = \\mathbf{0}$' },
+          { label: 'b', text: '$C^1(I)$ e $\\forall t \\in I, \\; P\'(t) \\neq \\mathbf{0}$' },
+          { label: 'c', text: '$C^1(I)$ e $\\exists t \\in I : P\'(t) \\neq \\mathbf{0}$' },
+          { label: 'd', text: '$C^0(I)$' }
+        ],
+        correct: 'b',
+        generalExplanation: 'La regolarità richiede due condizioni simultanee su tutto l\'intervallo $I$: la derivabilità con derivata continua ($P \\in C^1(I)$) e l\'assenza di punti stazionari/singolari ($P\'(t) \\neq \\mathbf{0}$ per ogni $t \\in I$), così che esista sempre il versore tangente continuo.',
+        optionExplanations: {
+          a: 'Errata: $P\'(t) = \\mathbf{0}$ ovunque implicherebbe che la curva è ridotta a un singolo punto costante.',
+          b: 'Corretta: è la definizione di parametrizzazione regolare.',
+          c: 'Errata: non basta che $P\'(t) \\neq \\mathbf{0}$ in un solo punto; deve valere per ogni $t \\in I$.',
+          d: 'Errata: la sola continuità $C^0$ non garantisce nemmeno l\'esistenza della derivata.'
+        },
+        modifiedNote: 'Ripulita formattazione LaTeX corrotta dall\'OCR nel PDF originale.'
+      },
+      {
+        id: 'S06-02',
+        week: '06',
+        number: 2,
+        question: 'Quale delle seguenti applicazioni $P: I \\to \\mathbb{R}^2$ NON rappresenta una parametrizzazione regolare della circonferenza unitaria $x^2 + y^2 = 1$ (o di un suo arco)?',
+        options: [
+          { label: 'a', text: '$P(t) = (\\cos t, \\sin t)$ con $t \\in [0, 2\\pi]$' },
+          { label: 'b', text: '$P(t) = (t, \\sqrt{1-t^2})$ con $t \\in (-1, 1)$' },
+          { label: 'c', text: '$P(t) = \\left(\\frac{1-t^2}{1+t^2}, \\frac{2t}{1+t^2}\\right)$ con $t \\in \\mathbb{R}$' },
+          { label: 'd', text: '$P(t) = (\\cos t, \\sqrt{1-\\cos^2 t})$ con $t \\in [0, 2\\pi]$' }
+        ],
+        correct: 'd',
+        generalExplanation: 'Poiché $\\sqrt{1-\\cos^2 t} = |\\sin t|$, la seconda componente della (d) presenta un punto angoloso in $t = \\pi \\in (0, 2\\pi)$ (dove la derivata sinistra è $-1$ e la destra è $+1$), dunque $P \\notin C^1([0,2\\pi])$.',
+        optionExplanations: {
+          a: 'Errata: è la parametrizzazione regolare canonica ($P \\in C^\\infty$ e $\\|P\'(t)\\| = 1 \\neq 0$ ovunque).',
+          b: 'Errata: parametrizza regolarmente la semicirconferenza superiore aperta ($P \\in C^\\infty(-1,1)$ e $P\'(t) = (1, -t/\\sqrt{1-t^2}) \\neq \\mathbf{0}$).',
+          c: 'Errata: è la parametrizzazione razionale regolare della circonferenza privata di $(-1,0)$, con $\\|P\'(t)\\| = \\frac{2}{1+t^2} \\neq 0$.',
+          d: 'Corretta: $P(t) = (\\cos t, |\\sin t|)$ non è derivabile in $t = \\pi$, quindi non è $C^1$ né regolare.'
+        },
+        modifiedNote: 'Ripulita formattazione LaTeX corrotta dall\'OCR nel PDF originale.'
+      },
+      {
+        id: 'S06-03',
+        week: '06',
+        number: 3,
+        question: 'Se due parametrizzazioni regolari $\\gamma_1$ e $\\gamma_2$ sono equivalenti, quale delle seguenti affermazioni è FALSA?',
+        options: [
+          { label: 'a', text: '$\\gamma_1$ e $\\gamma_2$ hanno lo stesso sostegno (traccia)' },
+          { label: 'b', text: '$\\gamma_1$ e $\\gamma_2$ hanno necessariamente lo stesso verso di percorrenza' },
+          { label: 'c', text: '$\\gamma_1$ e $\\gamma_2$ hanno la stessa lunghezza' },
+          { label: 'd', text: '$\\gamma_1$ e $\\gamma_2$ hanno la stessa retta tangente in ogni punto corrispondente' }
+        ],
+        correct: 'b',
+        generalExplanation: 'Due parametrizzazioni regolari $\\gamma_1: [a,b] \\to \\mathbb{R}^m$ e $\\gamma_2: [c,d] \\to \\mathbb{R}^m$ sono equivalenti se esiste un diffeomorfismo $\\phi: [c,d] \\to [a,b]$ di classe $C^1$ con $\\phi\'(s) \\neq 0$ tale che $\\gamma_2(s) = \\gamma_1(\\phi(s))$. Se $\\phi\'(s) < 0$, il verso di percorrenza viene invertito.',
+        optionExplanations: {
+          a: 'Vero: poiché $\\phi$ è biiettiva, $\\gamma_2([c,d]) = \\gamma_1([a,b])$.',
+          b: 'Falso (risposta corretta): se $\\phi\'(s) < 0$, le due curve sono equivalenti ma percorse in versi opposti.',
+          c: 'Vero: per il teorema di cambio di variabile negli integrali, $\\int_c^d \\|\\gamma_1\'(\\phi(s))\\phi\'(s)\\|\\,ds = \\int_a^b \\|\\gamma_1\'(t)\\|\\,dt$.',
+          d: 'Vero: $\\gamma_2\'(s) = \\phi\'(s)\\gamma_1\'(\\phi(s))$ è un multiplo scalare non nullo di $\\gamma_1\'(t)$, quindi individua la stessa retta tangente.'
+        },
+        modifiedNote: 'Ripulita formattazione LaTeX corrotta dall\'OCR nel PDF originale.'
+      },
+      {
+        id: 'S06-04',
+        week: '06',
+        number: 4,
+        question: 'Data una curva $P: [a,b] \\subset \\mathbb{R} \\to \\mathbb{R}^m$ di classe $C^1$, la lunghezza $L$ è data da:',
+        options: [
+          { label: 'a', text: '$\\int_a^b \\|P\'(t)\\|\\,dt$' },
+          { label: 'b', text: '$\\int_a^b \\|P(t)\\|\\,dt$' },
+          { label: 'c', text: '$\\int_a^b P\'(t)\\,dt$' },
+          { label: 'd', text: '$\\int_a^b P(t)\\,dt$' }
+        ],
+        correct: 'a',
+        generalExplanation: 'La lunghezza d\'arco è l\'integrale della velocità scalare (norma euclidea del vettore velocità $P\'(t)$) sull\'intervallo dei parametri $[a,b]$.',
+        optionExplanations: {
+          a: 'Corretta: è la formula fondamentale per la lunghezza di una curva $C^1$.',
+          b: 'Errata: integra la distanza dall\'origine $\\|P(t)\\|$, non la velocità.',
+          c: 'Errata: restituisce il vettore spostamento $P(b) - P(a) \\in \\mathbb{R}^m$, non uno scalare.',
+          d: 'Errata: restituisce un vettore in $\\mathbb{R}^m$ privo di significato geometrico di lunghezza.'
+        },
+        modifiedNote: 'Ripulita formattazione LaTeX corrotta dall\'OCR nel PDF originale.'
+      },
+      {
+        id: 'S06-05',
+        week: '06',
+        number: 5,
+        question: 'La lunghezza $L$ di una curva $P(t)$ di classe $C^1$ per $t \\in [t_0, t_1]$ è sempre:',
+        options: [
+          { label: 'a', text: 'Uguale alla distanza tra $P(t_0)$ e $P(t_1)$' },
+          { label: 'b', text: 'Minore o uguale alla distanza tra $P(t_0)$ e $P(t_1)$' },
+          { label: 'c', text: 'Maggiore o uguale alla distanza tra $P(t_0)$ e $P(t_1)$' },
+          { label: 'd', text: 'Uguale alla metà della distanza tra $P(t_0)$ e $P(t_1)$' }
+        ],
+        correct: 'c',
+        generalExplanation: 'Il segmento rettilineo è il cammino più breve tra due punti; analiticamente, $\\|P(t_1) - P(t_0)\\| = \\left\\|\\int_{t_0}^{t_1} P\'(t)\\,dt\\right\\| \\le \\int_{t_0}^{t_1} \\|P\'(t)\\|\\,dt = L$.',
+        optionExplanations: {
+          a: 'Errata: l\'uguaglianza vale solo se il sostegno è un segmento percorso senza inversioni.',
+          b: 'Errata: la distanza in linea d\'aria non può mai superare la lunghezza del percorso.',
+          c: 'Corretta: segue immediatamente dalla disuguaglianza triangolare per gli integrali vettoriali.',
+          d: 'Errata: priva di fondamento geometrico.'
+        }
+      },
+      {
+        id: 'S06-06',
+        week: '06',
+        number: 6,
+        question: 'La lunghezza $L$ di una curva rettificabile $P(t)$ è definita come:',
+        options: [
+          { label: 'a', text: 'L\'estremo superiore dell\'insieme delle lunghezze delle spezzate inscritte che approssimano per difetto la curva' },
+          { label: 'b', text: 'L\'estremo inferiore dell\'insieme delle lunghezze delle spezzate inscritte che approssimano per difetto la curva' },
+          { label: 'c', text: 'L\'estremo superiore dell\'insieme delle lunghezze delle spezzate che approssimano per eccesso la curva' },
+          { label: 'd', text: 'Nessuna delle precedenti' }
+        ],
+        correct: 'a',
+        generalExplanation: 'Ogni poligonale inscritta i cui vertici sono punti ordinati della curva ha lunghezza minore o uguale a quella della curva (approssimazione per difetto); infittendo la suddivisione, le lunghezze delle spezzate crescono tendendo al loro estremo superiore $L$.',
+        optionExplanations: {
+          a: 'Corretta: $L = \\sup_{\\mathcal{P}} \\ell(\\mathcal{P})$ al variare di tutte le partizioni dell\'intervallo $[a,b]$.',
+          b: 'Errata: l\'estremo inferiore delle spezzate inscritte è semplicemente la distanza tra gli estremi $\\|P(b) - P(a)\\|$.',
+          c: 'Errata: le spezzate inscritte approssimano per difetto (perché il segmento è più corto dell\'arco sotteso), non per eccesso.',
+          d: 'Errata: la risposta corretta è la (a).'
+        }
+      },
+      {
+        id: 'S06-07',
+        week: '06',
+        number: 7,
+        question: 'Per ogni curva $P: [a,b] \\subset \\mathbb{R} \\to \\mathbb{R}^m$ continua si ha che:',
+        options: [
+          { label: 'a', text: '$\\left\\|\\int_a^b P(t)\\,dt\\right\\| \\le \\int_a^b \\|P(t)\\|\\,dt$' },
+          { label: 'b', text: '$\\left\\|\\int_a^b P(t)\\,dt\\right\\| = \\int_a^b \\|P(t)\\|\\,dt$' },
+          { label: 'c', text: '$\\left\\|\\int_a^b P(t)\\,dt\\right\\| \\ge \\int_a^b \\|P(t)\\|\\,dt$' },
+          { label: 'd', text: '$\\left\\|\\int_a^b P(t)\\,dt\\right\\| \\le \\int_a^b P(t)\\,dt$' }
+        ],
+        correct: 'a',
+        generalExplanation: 'È la disuguaglianza triangolare per l\'integrale di funzioni a valori vettoriali (estensione continua di $\\|\\sum \\mathbf{v}_k\\| \\le \\sum \\|\\mathbf{v}_k\\|$).',
+        optionExplanations: {
+          a: 'Corretta: la norma dell\'integrale è sempre minore o uguale all\'integrale della norma.',
+          b: 'Errata: l\'uguaglianza vale solo se il vettore $P(t)$ mantiene direzione e verso costanti.',
+          c: 'Errata: il verso della disuguaglianza è opposto.',
+          d: 'Errata: confronta uno scalare (a sinistra) con un vettore in $\\mathbb{R}^m$ (a destra).'
+        },
+        modifiedNote: 'Ripulita formattazione LaTeX corrotta dall\'OCR nel PDF originale.'
+      },
+      {
+        id: 'S06-08',
+        week: '06',
+        number: 8,
+        question: 'La lunghezza della curva $\\gamma(t) = (t^2, t^3)$ con $t \\in [0, 1]$ è:',
+        options: [
+          { label: 'a', text: '$\\int_0^1 \\sqrt{4t^2 + 9t^4}\\,dt$' },
+          { label: 'b', text: '$\\int_0^1 \\sqrt{1 + 9t^4}\\,dt$' },
+          { label: 'c', text: '$\\int_0^1 \\sqrt{t^2 + 4t^2}\\,dt$' },
+          { label: 'd', text: '$\\int_0^1 \\sqrt{4t^2 + 9t^2}\\,dt$' }
+        ],
+        correct: 'a',
+        generalExplanation: 'Si calcola il vettore tangente $\\gamma\'(t) = (2t, 3t^2)$ e la sua norma euclidea $\\|\\gamma\'(t)\\| = \\sqrt{(2t)^2 + (3t^2)^2} = \\sqrt{4t^2 + 9t^4}$, quindi si integra su $[0,1]$.',
+        optionExplanations: {
+          a: 'Corretta: $L = \\int_0^1 \\sqrt{4t^2 + 9t^4}\\,dt = \\frac{1}{27}(13\\sqrt{13} - 8)$.',
+          b: 'Errata: sostituisce erroneamente $(2t)^2$ con $1$.',
+          c: 'Errata: sbaglia entrambe le derivate.',
+          d: 'Errata: scrive $9t^2$ invece di $(3t^2)^2 = 9t^4$.'
+        },
+        modifiedNote: 'Ripulita formattazione LaTeX corrotta dall\'OCR nel PDF originale.'
+      },
+      {
+        id: 'S06-09',
+        week: '06',
+        number: 9,
+        question: 'Riguardo alla parametrizzazione regolare di una superficie $P: U \\subset \\mathbb{R}^2 \\to \\mathbb{R}^n$, quale delle seguenti affermazioni è FALSA?',
+        options: [
+          { label: 'a', text: 'La matrice jacobiana $J_P(u,v)$ ha rango $2$' },
+          { label: 'b', text: '$\\frac{\\partial P}{\\partial u}$ e $\\frac{\\partial P}{\\partial v}$ sono linearmente indipendenti' },
+          { label: 'c', text: '$\\frac{\\partial P}{\\partial u}$ e $\\frac{\\partial P}{\\partial v}$ sono linearmente dipendenti' },
+          { label: 'd', text: '$\\frac{\\partial P}{\\partial u}$ e $\\frac{\\partial P}{\\partial v}$ individuano due direzioni non nulle e non parallele tangenti alla superficie' }
+        ],
+        correct: 'c',
+        generalExplanation: 'Una superficie parametrizzata $P(u,v)$ di classe $C^1$ è regolare se in ogni punto i due vettori tangenti coordinati $\\partial_u P$ e $\\partial_v P$ sono linearmente indipendenti (cioè generano un piano tangente bidimensionale, il che equivale a $\\operatorname{rg}(J_P) = 2$).',
+        optionExplanations: {
+          a: 'Vero: le due colonne della jacobiana sono $\\partial_u P$ e $\\partial_v P$, che sono linearmente indipendenti.',
+          b: 'Vero: è la condizione di regolarità.',
+          c: 'Falso (risposta corretta): se fossero linearmente dipendenti, il rango sarebbe $< 2$ e il piano tangente degenererebbe.',
+          d: 'Vero: è il significato geometrico dell\'indipendenza lineare dei due vettori tangenti.'
+        },
+        modifiedNote: 'Ripulita formattazione LaTeX corrotta dall\'OCR nell\'opzione (c).'
+      },
+      {
+        id: 'S06-10',
+        week: '06',
+        number: 10,
+        question: 'Sia $\\varphi: E \\to \\mathbb{R}^3$ una funzione di classe $C^1$ definita su un aperto connesso $E \\subset \\mathbb{R}^2$. Se in un punto $(u_0, v_0) \\in E$ la condizione di regolarità della superficie non è soddisfatta, quale delle seguenti affermazioni è necessariamente vera?',
+        options: [
+          { label: 'a', text: 'La funzione non è iniettiva in alcun intorno del punto $(u_0, v_0)$' },
+          { label: 'b', text: 'Entrambi i vettori $\\partial_u \\varphi(u_0, v_0)$ e $\\partial_v \\varphi(u_0, v_0)$ sono necessariamente nulli' },
+          { label: 'c', text: 'Il prodotto vettoriale tra $\\partial_u \\varphi(u_0, v_0)$ e $\\partial_v \\varphi(u_0, v_0)$ è nullo' },
+          { label: 'd', text: 'La superficie non è limitata in un intorno di $\\varphi(u_0, v_0)$' }
+        ],
+        correct: 'c',
+        generalExplanation: 'In $\\mathbb{R}^3$, due vettori $\\partial_u \\varphi$ e $\\partial_v \\varphi$ sono linearmente dipendenti se e solo se il loro prodotto vettoriale $\\partial_u \\varphi \\times \\partial_v \\varphi$ è il vettore nullo $\\mathbf{0}$.',
+        optionExplanations: {
+          a: 'Errata: ad esempio $\\varphi(u,v) = (u^3, v, 0)$ è iniettiva su tutto $\\mathbb{R}^2$, ma in $(0,0)$ ha $\\partial_u \\varphi(0,0) = \\mathbf{0}$.',
+          b: 'Errata: basta che uno dei due sia nullo o che siano paralleli e non nulli (es. $\\varphi(u,v) = (u+v, 0, 0)$).',
+          c: 'Corretta: $\\partial_u \\varphi(u_0, v_0) \\times \\partial_v \\varphi(u_0, v_0) = \\mathbf{0}$ equivale esattamente alla violazione della regolarità.',
+          d: 'Errata: essendo $\\varphi$ continua su $E$, è localmente limitata intorno a ogni punto.'
+        }
+      },
+      {
+        id: 'S06-11',
+        week: '06',
+        number: 11,
+        question: 'Nel metodo dei moltiplicatori di Lagrange in $\\mathbb{R}^2$, sia $(x_0, y_0)$ un punto di estremo vincolato per $f \\in C^1$ sul vincolo regolare $\\{g(x,y) = 0\\}$ parametrizzato localmente da $\\gamma(t)$ con $\\gamma(t_0) = (x_0, y_0)$. Quale relazione geometrica sussiste nel punto $(x_0, y_0)$ tra i gradienti $\\nabla f$, $\\nabla g$ e il vettore tangente $\\gamma\'(t_0)$?',
+        options: [
+          { label: 'a', text: '$\\nabla f(x_0, y_0)$ è parallelo a $\\gamma\'(t_0)$, mentre $\\nabla g(x_0, y_0)$ è ortogonale a $\\gamma\'(t_0)$' },
+          { label: 'b', text: '$\\nabla f(x_0, y_0)$ e $\\nabla g(x_0, y_0)$ sono ortogonali tra loro' },
+          { label: 'c', text: 'Entrambi i gradienti $\\nabla f(x_0, y_0)$ e $\\nabla g(x_0, y_0)$ sono paralleli a $\\gamma\'(t_0)$' },
+          { label: 'd', text: 'Entrambi i gradienti $\\nabla f(x_0, y_0)$ e $\\nabla g(x_0, y_0)$ sono ortogonali a $\\gamma\'(t_0)$' }
+        ],
+        correct: 'd',
+        generalExplanation: 'Poiché $g(\\gamma(t)) \\equiv 0$, derivando in $t_0$ si ha $\\nabla g(x_0, y_0) \\cdot \\gamma\'(t_0) = 0$. Inoltre, poiché $t_0$ è un estremo libero per la funzione composta $h(t) = f(\\gamma(t))$, si ha $h\'(t_0) = \\nabla f(x_0, y_0) \\cdot \\gamma\'(t_0) = 0$. Dunque entrambi i gradienti sono perpendicolari a $\\gamma\'(t_0)$ (e perciò paralleli tra loro).',
+        optionExplanations: {
+          a: 'Errata: se $\\nabla f$ fosse parallelo a $\\gamma\'(t_0)$, la derivata direzionale lungo il vincolo sarebbe non nulla e $(x_0, y_0)$ non sarebbe un estremo.',
+          b: 'Errata: nel piano due vettori entrambi ortogonali a $\\gamma\'(t_0)$ sono paralleli, non ortogonali.',
+          c: 'Errata: $\\nabla g$ è ortogonale alle curve di livello $g=0$, mai tangente.',
+          d: 'Corretta: $\\nabla f \\perp \\gamma\'(t_0)$ e $\\nabla g \\perp \\gamma\'(t_0)$, da cui $\\nabla f = \\lambda \\nabla g$.'
+        },
+        modifiedNote: 'Ripuliti simboli $\\nabla f, \\nabla g, \\gamma\'(t_0)$ corrotti dall\'OCR nel PDF originale.'
+      },
+      {
+        id: 'S06-12',
+        week: '06',
+        number: 12,
+        question: 'Si consideri la superficie $S \\subset \\mathbb{R}^3$ parametrizzata da $P(u,v) = (u, v, u^2 - v^3)$, con $u^2 + v^2 \\le 1$. Qual è l\'espressione del versore normale alla superficie $S$ in un suo generico punto $P(u,v)$, orientato in modo da avere la terza componente positiva?',
+        options: [
+          { label: 'a', text: '$\\frac{(-2u, 3v^2, 1)}{\\sqrt{1 + 4u^2 + 9v^4}}$' },
+          { label: 'b', text: '$(-2u, 3v^2, 1)$' },
+          { label: 'c', text: '$\\frac{(-2u, 3v^2, 1)}{1 + 4u^2 + 9v^4}$' },
+          { label: 'd', text: '$\\frac{(2u, -3v^2, 1)}{\\sqrt{1 + 4u^2 + 9v^4}}$' }
+        ],
+        correct: 'a',
+        generalExplanation: 'Per una superficie grafico $z = f(u,v) = u^2 - v^3$, si ha $\\partial_u P = (1, 0, 2u)$ e $\\partial_v P = (0, 1, -3v^2)$. Il prodotto vettoriale è $\\partial_u P \\times \\partial_v P = (-2u, 3v^2, 1)$, che ha terza componente $+1 > 0$. Dividendo per la sua norma $\\sqrt{(-2u)^2 + (3v^2)^2 + 1^2} = \\sqrt{1 + 4u^2 + 9v^4}$ si ottiene il versore normale.',
+        optionExplanations: {
+          a: 'Corretta: ha norma $1$ e terza componente positiva.',
+          b: 'Errata: è il vettore normale $\\partial_u P \\times \\partial_v P$, ma non è normalizzato (non è un versore).',
+          c: 'Errata: divide per la norma al quadrato anziché per la norma (quindi la norma non è $1$).',
+          d: 'Errata: ha i segni delle prime due componenti invertiti (corrisponde a $(2u, -3v^2, -1)$ con segno opposto).'
+        }
+      },
+      {
+        id: 'S06-13',
+        week: '06',
+        number: 13,
+        question: 'Sia $P: I \\to \\mathbb{R}^m$ una parametrizzazione di una curva, con $I$ intervallo. Quale delle seguenti affermazioni è ERRATA?',
+        options: [
+          { label: 'a', text: 'Se la parametrizzazione $P$ è regolare a tratti, la curva ammette retta tangente in ogni punto interno ai tratti regolari' },
+          { label: 'b', text: 'Se $P \\in C^1$ e $P\'(t_0) \\neq \\mathbf{0}$, la retta tangente in $P(t_0)$ ha equazione $r(s) = P(t_0) + s P\'(t_0)$ con $s \\in \\mathbb{R}$' },
+          { label: 'c', text: 'Se la parametrizzazione $P$ è regolare, allora $P\'(t) \\neq \\mathbf{0}$ per ogni $t \\in I$' },
+          { label: 'd', text: 'Una curva continua ammette sempre la retta tangente in ogni suo punto' }
+        ],
+        correct: 'd',
+        generalExplanation: 'La continuità non implica nemmeno la derivabilità (es. spezzate con punti angolosi), e persino una curva $C^\\infty$ può perdere la retta tangente nei punti in cui $P\'(t_0) = \\mathbf{0}$ (es. la cuspide $P(t) = (t^2, t^3)$ in $t=0$).',
+        optionExplanations: {
+          a: 'Vero: all\'interno di ciascun tratto regolare $P\'(t) \\neq \\mathbf{0}$, quindi la retta tangente è ben definita.',
+          b: 'Vero: è l\'equazione parametrica della retta tangente passante per $P(t_0)$ con direzione $P\'(t_0)$.',
+          c: 'Vero: fa parte della definizione di parametrizzazione regolare.',
+          d: 'Falso (risposta corretta): una curva continua può presentare punti angolosi, cuspidi o non essere derivabile.'
+        },
+        modifiedNote: 'Ripulita formattazione LaTeX corrotta dall\'OCR nel PDF originale.'
+      },
+      {
+        id: 'S06-14',
+        week: '06',
+        number: 14,
+        question: 'Data una parametrizzazione regolare $P(t)$ su $[a,b]$, quale delle seguenti affermazioni riguardo all\'ascissa curvilinea $s$ (e alla riparametrizzazione naturale $\\tilde{P}(s)$) è ERRATA?',
+        options: [
+          { label: 'a', text: '$ds = \\|P\'(t)\\|\\,dt$ è detto elemento di lunghezza d\'arco' },
+          { label: 'b', text: '$s(t) = \\int_{t_0}^t \\|P\'(\\tau)\\|\\,d\\tau$, dove $t_0$ è il punto in cui $s$ vale $0$' },
+          { label: 'c', text: 'La riparametrizzazione $\\tilde{P}(s)$ secondo l\'ascissa curvilinea non è una parametrizzazione equivalente a $P(t)$' },
+          { label: 'd', text: 'Il vettore tangente $\\frac{d\\tilde{P}}{ds}$ ha norma unitaria in ogni punto (è sempre un versore)' }
+        ],
+        correct: 'c',
+        generalExplanation: 'Poiché $P$ è regolare, $s\'(t) = \\|P\'(t)\\| > 0$ per ogni $t$, quindi $t \\mapsto s(t)$ è un diffeomorfismo $C^1$ strettamente crescente: la parametrizzazione naturale $\\tilde{P}(s)$ è dunque strettamente equivalente a $P(t)$ e ha velocità scalare costante uguale a $1$.',
+        optionExplanations: {
+          a: 'Vero: $ds$ rappresenta l\'elemento infinitesimo di lunghezza lungo la curva.',
+          b: 'Vero: è la definizione integrale della funzione ascissa curvilinea.',
+          c: 'Falso (risposta corretta): essendo $s\'(t) = \\|P\'(t)\\| > 0$, il cambio di parametro è un diffeomorfismo $C^1$ e $\\tilde{P}(s)$ è equivalente a $P(t)$.',
+          d: 'Vero: per la regola della catena $\\frac{d\\tilde{P}}{ds} = \\frac{P\'(t(s))}{\\|P\'(t(s))\\|}$, che ha norma $1$.'
+        },
+        modifiedNote: 'Chiarita la formulazione dell\'opzione (c) per distinguere tra la variabile $s$ e la riparametrizzazione $\\tilde{P}(s)$.'
+      },
+      {
+        id: 'S06-15',
+        week: '06',
+        number: 15,
+        question: 'Sia $F \\in C^1(\\mathbb{R}^2)$ tale che $F(x_0, y_0) = 0$. Quale delle seguenti affermazioni sul teorema di Dini (teorema della funzione implicita) è FALSA?',
+        options: [
+          { label: 'a', text: 'Se $\\frac{\\partial F}{\\partial y}(x_0, y_0) \\neq 0$, allora esiste un intorno di $x_0$ in cui $F(x,y) = 0$ definisce implicitamente un\'unica funzione $y = f(x)$ di classe $C^1$ con $f(x_0) = y_0$' },
+          { label: 'b', text: 'Sotto le ipotesi del teorema, la derivata della funzione implicita in $x_0$ vale $f\'(x_0) = -\\frac{F_x(x_0, y_0)}{F_y(x_0, y_0)}$' },
+          { label: 'c', text: 'La condizione $\\frac{\\partial F}{\\partial y}(x_0, y_0) \\neq 0$ è necessaria e sufficiente affinché $F(x,y) = 0$ definisca localmente una funzione $y = f(x)$ di classe $C^1$' },
+          { label: 'd', text: 'Se $\\nabla F(x_0, y_0) \\neq (0,0)$, l\'insieme di livello $\\{F(x,y) = 0\\}$ è localmente il grafico di una funzione $y = f(x)$ oppure di una funzione $x = g(y)$' }
+        ],
+        correct: 'c',
+        generalExplanation: 'Il teorema di Dini fornisce una condizione sufficiente, non necessaria. Ad esempio, $F(x,y) = y^3 - x^3 = 0$ definisce globalmente la funzione $C^\\infty$ $y = x$, pur avendo $\\frac{\\partial F}{\\partial y}(0,0) = 0$.',
+        optionExplanations: {
+          a: 'Vero: è la tesi principale di esistenza e unicità locale del teorema di Dini.',
+          b: 'Vero: si ottiene derivando l\'identità $F(x, f(x)) = 0$.',
+          c: 'Falso (risposta corretta): è solo sufficiente, non necessaria.',
+          d: 'Vero: se $\\nabla F(x_0, y_0) \\neq (0,0)$, almeno una tra $F_x$ e $F_y$ è diversa da zero in $(x_0, y_0)$.'
+        }
+      },
+      {
+        id: 'S06-16',
+        week: '06',
+        number: 16,
+        question: 'Data $S$ una superficie regolare in $\\mathbb{R}^3$, cosa si può dire riguardo alla sua orientabilità?',
+        options: [
+          { label: 'a', text: 'Se $S$ è un toro, allora non è orientabile' },
+          { label: 'b', text: 'Se esiste un vettore normale in ogni punto di $S$, allora $S$ si dice orientabile' },
+          { label: 'c', text: 'Se $S$ è il nastro di Möbius, allora è orientabile' },
+          { label: 'd', text: 'Se è possibile scegliere un versore normale per ogni punto di $S$ in modo continuo su tutta $S$, allora $S$ si dice orientabile' }
+        ],
+        correct: 'd',
+        generalExplanation: 'In ogni punto di una superficie regolare esistono localmente due versori normali opposti $\\pm \\mathbf{n}$; la superficie è orientabile se è possibile operare una scelta coerente e globale (cioè continua su tutta $S$) di uno dei due versi.',
+        optionExplanations: {
+          a: 'Errata: il toro è una superficie chiusa che separa interno ed esterno ed è perfettamente orientabile.',
+          b: 'Errata: anche sul nastro di Möbius esiste un vettore normale in ogni singolo punto, ma non è possibile sceglierlo in modo continuo lungo un giro completo.',
+          c: 'Errata: il nastro di Möbius è l\'esempio canonico di superficie non orientabile.',
+          d: 'Corretta: è la definizione geometrica di orientabilità.'
+        }
+      },
+      {
+        id: 'S06-17',
+        week: '06',
+        number: 17,
+        question: 'Si vuole determinare il punto di minimo della funzione $f(x,y) = x$ soggetta al vincolo $g(x,y) = y^2 - x^3 = 0$. Quale delle seguenti affermazioni è corretta?',
+        options: [
+          { label: 'a', text: 'Il punto $(0,0)$ è un punto di minimo vincolato e soddisfa il sistema dei moltiplicatori di Lagrange $\\nabla f(0,0) = \\lambda \\nabla g(0,0)$ per $\\lambda = 0$' },
+          { label: 'b', text: 'Il punto $(0,0)$ è un punto di minimo vincolato, ma non soddisfa la condizione $\\nabla f(0,0) = \\lambda \\nabla g(0,0)$ per alcun $\\lambda \\in \\mathbb{R}$ poiché il vincolo non è regolare in $(0,0)$' },
+          { label: 'c', text: 'Il vincolo non ammette punti di minimo per $f$, poiché il sistema dei moltiplicatori di Lagrange non ha soluzioni' },
+          { label: 'd', text: 'Il punto $(0,0)$ non è un punto di minimo vincolato poiché $\\nabla f(0,0) \\neq (0,0)$' }
+        ],
+        correct: 'b',
+        generalExplanation: 'Lungo il vincolo $x^3 = y^2 \\ge 0$ si ha sempre $x \\ge 0$, quindi $f(x,y) = x \\ge 0 = f(0,0)$: $(0,0)$ è minimo globale vincolato. Tuttavia $\\nabla f(0,0) = (1,0)$ mentre $\\nabla g(0,0) = (-3x^2, 2y)|_{(0,0)} = (0,0)$, quindi l\'equazione $(1,0) = \\lambda(0,0)$ è impossibile perché $(0,0)$ è un punto singolare (cuspide) del vincolo.',
+        optionExplanations: {
+          a: 'Errata: per $\\lambda = 0$ si ottiene $(1,0) = (0,0)$, che è falso.',
+          b: 'Corretta: $(0,0)$ è minimo vincolato ma è un punto singolare del vincolo ($\\nabla g(0,0) = \\mathbf{0}$), quindi il teorema dei moltiplicatori di Lagrange non si applica.',
+          c: 'Errata: la non risolubilità del sistema di Lagrange esclude solo i punti regolari, non i punti singolari del vincolo.',
+          d: 'Errata: per un minimo vincolato non è richiesto che $\\nabla f = \\mathbf{0}$.'
+        }
+      },
+      {
+        id: 'S06-18',
+        week: '06',
+        number: 18,
+        question: 'Si consideri l\'elica cilindrica parametrizzata da $\\gamma(t) = (3\\cos t, 3\\sin t, 4t)$ con $t \\in \\mathbb{R}$. Quale delle seguenti è la sua parametrizzazione rispetto all\'ascissa curvilinea $s$ (con $s(0) = 0$ e stesso verso di percorrenza)?',
+        options: [
+          { label: 'a', text: '$\\tilde{\\gamma}(s) = (3\\cos(5s), 3\\sin(5s), 20s)$' },
+          { label: 'b', text: '$\\tilde{\\gamma}(s) = \\left(3\\cos\\frac{s}{5}, 3\\sin\\frac{s}{5}, \\frac{4}{5}s\\right)$' },
+          { label: 'c', text: '$\\tilde{\\gamma}(s) = \\left(\\frac{3}{5}\\cos s, \\frac{3}{5}\\sin s, \\frac{4}{5}s\\right)$' },
+          { label: 'd', text: '$\\tilde{\\gamma}(s) = \\left(3\\cos\\frac{s}{7}, 3\\sin\\frac{s}{7}, \\frac{4}{7}s\\right)$' }
+        ],
+        correct: 'b',
+        generalExplanation: 'Il vettore velocità è $\\gamma\'(t) = (-3\\sin t, 3\\cos t, 4)$, di norma costante $\\|\\gamma\'(t)\\| = \\sqrt{9\\sin^2 t + 9\\cos^2 t + 16} = \\sqrt{25} = 5$. Dunque $s(t) = \\int_0^t 5\\,d\\tau = 5t \\implies t = \\frac{s}{5}$. Sostituendo $t = \\frac{s}{5}$ in $\\gamma(t)$ si ottiene $\\tilde{\\gamma}(s)$.',
+        optionExplanations: {
+          a: 'Errata: moltiplica $s$ per $5$ invece di dividerlo per $5$ (ha velocità $25$ anziché $1$).',
+          b: 'Corretta: sostituisce $t = s/5$ e ha $\\|\\tilde{\\gamma}\'(s)\\| = \\sqrt{\\frac{9}{25} + \\frac{16}{25}} = 1$.',
+          c: 'Errata: divide per $5$ anche il raggio del cilindro, modificando il sostegno della curva.',
+          d: 'Errata: somma $3 + 4 = 7$ invece di usare il teorema di Pitagora $\\sqrt{3^2 + 4^2} = 5$.'
+        }
+      },
+      {
+        id: 'S06-19',
+        week: '06',
+        number: 19,
+        question: 'Si consideri l\'equazione $F(x,y) = e^y + y - \\cos x = 0$ in un intorno del punto $P_0 = (0,0)$. Detto $y = y(x)$ l\'unico grafico definito implicitamente dal teorema di Dini vicino a $P_0$, quale delle seguenti affermazioni è corretta riguardo al punto $x = 0$?',
+        options: [
+          { label: 'a', text: '$x = 0$ è un punto di minimo locale stretto per $y(x)$, con $y\'\'(0) = \\frac{1}{2}$' },
+          { label: 'b', text: '$x = 0$ è un punto di massimo locale stretto per $y(x)$, con $y\'\'(0) = -\\frac{1}{2}$' },
+          { label: 'c', text: '$x = 0$ è un punto di flesso a tangente orizzontale per $y(x)$, con $y\'\'(0) = 0$' },
+          { label: 'd', text: '$x = 0$ non è un punto stazionario per $y(x)$, poiché $y\'(0) = -\\frac{1}{2}$' }
+        ],
+        correct: 'b',
+        generalExplanation: 'Derivando $e^{y(x)} + y(x) - \\cos x = 0$ rispetto a $x$: $$(e^{y(x)} + 1)y\'(x) + \\sin x = 0$$ In $(0,0)$ si ha $2y\'(0) + 0 = 0 \\implies y\'(0) = 0$. Derivando una seconda volta: $$e^{y(x)}(y\'(x))^2 + (e^{y(x)} + 1)y\'\'(x) + \\cos x = 0$$ Valutando in $(0,0)$ con $y\'(0) = 0$: $0 + 2y\'\'(0) + 1 = 0 \\implies y\'\'(0) = -\\frac{1}{2} < 0$. Dunque $x = 0$ è un punto di massimo locale stretto.',
+        optionExplanations: {
+          a: 'Errata: sbaglia il segno di $y\'\'(0)$ (dimentica che la derivata di $-\\cos x$ è $+\\sin x$ e poi $+\\cos x$).',
+          b: 'Corretta: $y\'(0) = 0$ e $y\'\'(0) = -1/2 < 0$.',
+          c: 'Errata: $y\'\'(0) = -1/2 \\neq 0$.',
+          d: 'Errata: $y\'(0) = -\\frac{F_x(0,0)}{F_y(0,0)} = -\\frac{0}{2} = 0$, quindi $x=0$ è stazionario.'
+        }
+      },
+
+      // ==========================================
+      // SETTIMANA 07: FORME DIFFERENZIALI (27 domande)
+      // ==========================================
+      {
+        id: 'S07-01',
+        week: '07',
+        number: 1,
+        question: 'Il campo vettoriale associato a una 1-forma differenziale chiusa in $\\mathbb{R}^3$ è detto:',
+        options: [
+          { label: 'a', text: 'Irrotazionale' },
+          { label: 'b', text: 'Solenoidale' },
+          { label: 'c', text: 'Conservativo' },
+          { label: 'd', text: 'Nessuna delle precedenti' }
+        ],
+        correct: 'a',
+        generalExplanation: 'La condizione di chiusura $\\frac{\\partial F_j}{\\partial x_i} = \\frac{\\partial F_i}{\\partial x_j}$ in $\\mathbb{R}^3$ coincide componente per componente con $\\nabla \\times \\mathbf{F} = \\mathbf{0}$, ossia campo irrotazionale.',
+        optionExplanations: {
+          a: 'Corretta: $\\omega$ chiusa $\\iff \\operatorname{rot}(\\mathbf{F}) = \\mathbf{0}$.',
+          b: 'Errata: un campo solenoidale ha divergenza nulla ($\\nabla \\cdot \\mathbf{F} = 0$).',
+          c: 'Errata: un campo conservativo corrisponde a una 1-forma esatta ($\\mathbf{F} = \\nabla U$), non semplicemente chiusa.',
+          d: 'Errata: la risposta corretta è la (a).'
+        }
+      },
+      {
+        id: 'S07-02',
+        week: '07',
+        number: 2,
+        question: 'La 1-forma differenziale $\\omega = \\sum_{j=1}^n \\omega_j(x)\\,dx_j$, con coefficienti $\\omega_j$ continui su un aperto $A \\subset \\mathbb{R}^n$, si dice esatta se:',
+        options: [
+          { label: 'a', text: '$\\omega$ è chiusa' },
+          { label: 'b', text: 'Ogni punto di $A$ ha un intorno in cui $\\omega = df$, con una $f$ che può cambiare da intorno a intorno' },
+          { label: 'c', text: 'Esiste una funzione $f \\in C^1(A)$ (detta primitiva o potenziale) tale che $\\omega = df$ su tutto $A$' },
+          { label: 'd', text: 'Nessuna delle precedenti' }
+        ],
+        correct: 'c',
+        generalExplanation: 'L\'esattezza è una proprietà globale sull\'intero aperto $A$: deve esistere un unico potenziale $f \\in C^1(A)$ il cui differenziale coincida con $\\omega$ in ogni punto di $A$.',
+        optionExplanations: {
+          a: 'Errata: la chiusura è solo condizione necessaria (se $\\omega \\in C^1$), non sufficiente su domini non semplicemente connessi.',
+          b: 'Errata: questa è l\'esattezza locale (equivalente alla chiusura per forme $C^1$), non l\'esattezza globale su $A$.',
+          c: 'Corretta: è la definizione di 1-forma esatta su $A$.',
+          d: 'Errata: la risposta corretta è la (c).'
+        },
+        modifiedNote: 'Ripulita formattazione LaTeX corrotta dall\'OCR nel PDF originale.'
+      },
+      {
+        id: 'S07-03',
+        week: '07',
+        number: 3,
+        question: 'La 1-forma differenziale $\\omega = \\sum_{j=1}^n \\omega_j(x)\\,dx_j$ di classe $C^1$ si definisce chiusa se:',
+        options: [
+          { label: 'a', text: '$\\frac{\\partial \\omega_j}{\\partial x_i} \\neq \\frac{\\partial \\omega_i}{\\partial x_j}$ per $i, j = 1, \\dots, n$' },
+          { label: 'b', text: '$\\frac{\\partial \\omega_j}{\\partial x_j} = \\frac{\\partial \\omega_i}{\\partial x_i}$ per $i, j = 1, \\dots, n$' },
+          { label: 'c', text: '$\\frac{\\partial \\omega_j}{\\partial x_i} = \\frac{\\partial \\omega_i}{\\partial x_j}$ per $i, j = 1, \\dots, n$' },
+          { label: 'd', text: '$\\frac{\\partial \\omega_j}{\\partial x_i} < \\frac{\\partial \\omega_i}{\\partial x_j}$ per $i, j = 1, \\dots, n$' }
+        ],
+        correct: 'c',
+        generalExplanation: 'Per il teorema di Schwarz sulle derivate miste, se $\\omega = df$ con $f \\in C^2$, allora $\\frac{\\partial \\omega_j}{\\partial x_i} = \\frac{\\partial^2 f}{\\partial x_i \\partial x_j} = \\frac{\\partial^2 f}{\\partial x_j \\partial x_i} = \\frac{\\partial \\omega_i}{\\partial x_j}$. Questa simmetria della matrice jacobiana definisce la chiusura di $\\omega$.',
+        optionExplanations: {
+          a: 'Errata: richiede l\'uguaglianza, non la disuguaglianza.',
+          b: 'Errata: confronta gli elementi sulla diagonale anziché le derivate incrociate.',
+          c: 'Corretta: è la condizione di simmetria delle derivate incrociate.',
+          d: 'Errata: relazione d\'ordine priva di senso.'
+        },
+        modifiedNote: 'Ripuliti pedici $\\omega_j, \\omega_i$ corrotti dall\'OCR nel PDF originale.'
+      },
+      {
+        id: 'S07-04',
+        week: '07',
+        number: 4,
+        question: 'Quale delle seguenti affermazioni riguardo a una 1-forma differenziale $\\omega$ di classe $C^1$ è corretta?',
+        options: [
+          { label: 'a', text: 'Se è chiusa è sicuramente esatta' },
+          { label: 'b', text: 'Se è chiusa e definita su un aperto semplicemente connesso allora è esatta' },
+          { label: 'c', text: 'Se è esatta il lavoro corrispondente dipende dal cammino (curva) scelto' },
+          { label: 'd', text: 'Nessuna delle precedenti' }
+        ],
+        correct: 'b',
+        generalExplanation: 'Per il Lemma di Poincaré, su un aperto semplicemente connesso (privo di "buchi" che ostruiscano la contrazione dei cammini chiusi) ogni 1-forma chiusa di classe $C^1$ è esatta.',
+        optionExplanations: {
+          a: 'Errata: falso su domini non semplicemente connessi come $\\mathbb{R}^2 \\setminus \\{(0,0)\\}$.',
+          b: 'Corretta: è il teorema di esattezza delle forme chiuse sugli aperti semplicemente connessi.',
+          c: 'Errata: per una forma esatta il lavoro dipende solo dagli estremi iniziale e finale, non dal cammino.',
+          d: 'Errata: la risposta corretta è la (b).'
+        }
+      },
+      {
+        id: 'S07-05',
+        week: '07',
+        number: 5,
+        question: 'Il rotore $\\operatorname{rot}(V)$ del campo $V: \\mathbb{R}^3 \\to \\mathbb{R}^3$ definito da $V(x,y,z) = (xy, z^2, xz)$ è:',
+        options: [
+          { label: 'a', text: 'Vettore nullo' },
+          { label: 'b', text: '$(2z, z, x)$' },
+          { label: 'c', text: '$(-2z, -z, -x)$' },
+          { label: 'd', text: 'Nessuna delle precedenti' }
+        ],
+        correct: 'c',
+        generalExplanation: 'Calcoliamo $\\nabla \\times V = \\left(\\partial_y V_z - \\partial_z V_y, \\; \\partial_z V_x - \\partial_x V_z, \\; \\partial_x V_y - \\partial_y V_x\\right)$: prima componente $\\frac{\\partial(xz)}{\\partial y} - \\frac{\\partial(z^2)}{\\partial z} = -2z$; seconda componente $\\frac{\\partial(xy)}{\\partial z} - \\frac{\\partial(xz)}{\\partial x} = -z$; terza componente $\\frac{\\partial(z^2)}{\\partial x} - \\frac{\\partial(xy)}{\\partial y} = -x$.',
+        optionExplanations: {
+          a: 'Errata: le derivate miste non si cancellano.',
+          b: 'Errata: ha tutti e tre i segni invertiti.',
+          c: 'Corretta: $\\operatorname{rot}(V) = (-2z, -z, -x)$.',
+          d: 'Errata: la risposta corretta è la (c).'
+        }
+      },
+      {
+        id: 'S07-06',
+        week: '07',
+        number: 6,
+        question: 'Denotando con $\\oint_\\gamma \\omega$ l\'integrale di una 1-forma differenziale continua $\\omega$ su una curva chiusa $\\gamma$ regolare a tratti contenuta nel dominio di $\\omega$, se $\\omega$ è esatta:',
+        options: [
+          { label: 'a', text: 'Il valore dell\'integrale è nullo' },
+          { label: 'b', text: '$\\omega$ non è chiusa' },
+          { label: 'c', text: 'La (a) è falsa' },
+          { label: 'd', text: 'Non posso dire nulla a priori senza calcolarlo' }
+        ],
+        correct: 'a',
+        generalExplanation: 'Se $\\omega = df$ e $\\gamma: [a,b] \\to A$ è chiusa ($\\gamma(a) = \\gamma(b)$), per il teorema fondamentale del calcolo integrale per le forme differenziali si ha $\\oint_\\gamma \\omega = f(\\gamma(b)) - f(\\gamma(a)) = 0$.',
+        optionExplanations: {
+          a: 'Corretta: la circuitazione di un campo conservativo (forma esatta) lungo qualsiasi cammino chiuso è sempre $0$.',
+          b: 'Errata: ogni 1-forma esatta di classe $C^1$ è anche chiusa.',
+          c: 'Errata: la (a) è vera.',
+          d: 'Errata: l\'esattezza garantisce a priori che il risultato sia $0$.'
+        },
+        modifiedNote: 'Ripulito simbolo $\\oint_\\gamma \\omega$ disallineato dall\'OCR nel PDF originale.'
+      },
+      {
+        id: 'S07-07',
+        week: '07',
+        number: 7,
+        question: 'La divergenza $\\operatorname{div}(V)$ del campo $V: \\mathbb{R}^3 \\to \\mathbb{R}^3$ definito da $V(x,y,z) = (xy, z^2, xz)$ è:',
+        options: [
+          { label: 'a', text: '$x + z^2 + xz$' },
+          { label: 'b', text: '$x + 2z$' },
+          { label: 'c', text: '$y + x$' },
+          { label: 'd', text: '$x + y + 2z$' }
+        ],
+        correct: 'c',
+        generalExplanation: '$\\operatorname{div}(V) = \\frac{\\partial(xy)}{\\partial x} + \\frac{\\partial(z^2)}{\\partial y} + \\frac{\\partial(xz)}{\\partial z} = y + 0 + x = y + x$.',
+        optionExplanations: {
+          a: 'Errata: deriva solo la prima componente e lascia intatte le altre due.',
+          b: 'Errata: deriva $xy$ rispetto a $y$ e $z^2$ rispetto a $z$ anziché rispetto a $x$ e $y$.',
+          c: 'Corretta: $\\partial_x(xy) = y$, $\\partial_y(z^2) = 0$, $\\partial_z(xz) = x$.',
+          d: 'Errata: deriva anche $z^2$ rispetto a $z$ aggiungendo un $2z$ estraneo.'
+        }
+      },
+      {
+        id: 'S07-08',
+        week: '07',
+        number: 8,
+        question: 'Si consideri il campo $F: \\mathbb{R}^2 \\setminus \\{(0,0)\\} \\to \\mathbb{R}^2$ definito da $F(x,y) = \\left(\\frac{y^2}{x^2+y^2}, -\\frac{x^2}{x^2+y^2}\\right)$. Allora il lavoro di $F$ lungo la curva $\\gamma(t) = (\\cos t, \\sin t)$, con $t \\in [0, 2\\pi]$, è:',
+        options: [
+          { label: 'a', text: '$0$' },
+          { label: 'b', text: '$-2\\pi$' },
+          { label: 'c', text: '$4$' },
+          { label: 'd', text: '$\\pi$' }
+        ],
+        correct: 'a',
+        generalExplanation: 'Lungo $\\gamma(t) = (\\cos t, \\sin t)$ si ha $x^2 + y^2 = 1$ e $\\gamma\'(t) = (-\\sin t, \\cos t)$. Il prodotto scalare è: $$F(\\gamma(t)) \\cdot \\gamma\'(t) = (\\sin^2 t)(-\\sin t) + (-\\cos^2 t)(\\cos t) = -\\sin^3 t - \\cos^3 t$$ Integrando su un intero periodo $[0, 2\\pi]$, sia $\\int_0^{2\\pi} \\sin^3 t\\,dt = 0$ sia $\\int_0^{2\\pi} \\cos^3 t\\,dt = 0$ per simmetria ($g(t+\\pi) = -g(t)$), dunque il lavoro totale è $0$.',
+        optionExplanations: {
+          a: 'Corretta: l\'integrale di $-\\sin^3 t - \\cos^3 t$ su $[0, 2\\pi]$ è nullo.',
+          b: 'Errata: sarebbe il risultato per il campo vortice $(-y/(x^2+y^2), x/(x^2+y^2))$ percorso in senso orario, dove compaiono $\\sin^2 t + \\cos^2 t = 1$ anziché i cubi.',
+          c: 'Errata: valore privo di legame con l\'integrale trigonometrico.',
+          d: 'Errata: confonde l\'integrale di potenze dispari con quello di potenze pari.'
+        },
+        modifiedNote: 'Ripulita formattazione LaTeX corrotta dall\'OCR nel PDF originale.'
+      },
+      {
+        id: 'S07-09',
+        week: '07',
+        number: 9,
+        question: 'Sia $\\omega$ la 1-forma $\\omega = \\frac{dx}{x^2 + y^2}$, definita in $\\mathbb{R}^2 \\setminus \\{(0,0)\\}$. Allora:',
+        options: [
+          { label: 'a', text: '$\\omega$ non è chiusa' },
+          { label: 'b', text: '$\\omega$ è chiusa ma non esatta' },
+          { label: 'c', text: '$\\omega$ è esatta ma non chiusa' },
+          { label: 'd', text: '$\\omega$ è esatta' }
+        ],
+        correct: 'a',
+        generalExplanation: 'Qui $p(x,y) = \\frac{1}{x^2+y^2}$ e $q(x,y) = 0$. Poiché $\\frac{\\partial p}{\\partial y} = \\frac{-2y}{(x^2+y^2)^2} \\neq 0 = \\frac{\\partial q}{\\partial x}$ per $y \\neq 0$, la forma non soddisfa la condizione di chiusura.',
+        optionExplanations: {
+          a: 'Corretta: $\\partial_y p \\neq \\partial_x q$, quindi $\\omega$ non è chiusa (e di conseguenza nemmeno esatta).',
+          b: 'Errata: $\\omega$ non è chiusa.',
+          c: 'Errata: nessuna 1-forma $C^1$ può essere esatta senza essere chiusa.',
+          d: 'Errata: non essendo chiusa, non può ammettere primitiva.'
+        }
+      },
+      {
+        id: 'S07-10',
+        week: '07',
+        number: 10,
+        question: 'Sia $\\omega(x,y) = y\\,dx + x\\,dy$ una 1-forma differenziale definita su $\\mathbb{R}^2$. Allora:',
+        options: [
+          { label: 'a', text: '$\\omega$ è esatta' },
+          { label: 'b', text: '$\\omega$ è chiusa ma non è esatta' },
+          { label: 'c', text: '$\\omega$ è esatta ma non è chiusa' },
+          { label: 'd', text: '$\\omega$ non è chiusa' }
+        ],
+        correct: 'a',
+        generalExplanation: 'Si osserva immediatamente che $d(xy) = y\\,dx + x\\,dy$, quindi $f(x,y) = xy$ è un potenziale globale di classe $C^\\infty$ su tutto $\\mathbb{R}^2$.',
+        optionExplanations: {
+          a: 'Corretta: $\\omega = d(xy)$ su tutto $\\mathbb{R}^2$.',
+          b: 'Errata: essendo definita su $\\mathbb{R}^2$ (semplicemente connesso) ed essendo chiusa, è anche esatta.',
+          c: 'Errata: ogni forma esatta $C^1$ è automaticamente chiusa.',
+          d: 'Errata: $\\partial_y(y) = 1 = \\partial_x(x)$, quindi è chiusa.'
+        }
+      },
+      {
+        id: 'S07-11',
+        week: '07',
+        number: 11,
+        question: 'Sia $\\omega = p(x,y)\\,dx + q(x,y)\\,dy$ una 1-forma di classe $C^1$ in un aperto $A \\subset \\mathbb{R}^2$. Se $\\Omega$ è l\'interno della regione di $A$ delimitata da un cammino chiuso semplice $\\gamma$ parametrizzato in senso antiorario, allora si ha:',
+        options: [
+          { label: 'a', text: '$\\oint_\\gamma \\omega = \\iint_\\Omega \\left(\\frac{\\partial p}{\\partial y} - \\frac{\\partial q}{\\partial x}\\right)\\,dx\\,dy$' },
+          { label: 'b', text: '$\\oint_\\gamma \\omega = \\iint_\\Omega \\left(\\frac{\\partial p}{\\partial x} - \\frac{\\partial q}{\\partial y}\\right)\\,dx\\,dy$' },
+          { label: 'c', text: '$\\oint_\\gamma \\omega = \\iint_\\Omega \\left(\\frac{\\partial q}{\\partial x} - \\frac{\\partial p}{\\partial y}\\right)\\,dx\\,dy$' },
+          { label: 'd', text: '$\\oint_\\gamma \\omega = \\iint_\\Omega \\left(\\frac{\\partial q}{\\partial x} + \\frac{\\partial p}{\\partial y}\\right)\\,dx\\,dy$' }
+        ],
+        correct: 'c',
+        generalExplanation: 'È la formula di Gauss-Green nel piano (o teorema di Stokes bidimensionale): la circuitazione antioraria uguaglia l\'integrale doppio del rotore scalare $\\frac{\\partial q}{\\partial x} - \\frac{\\partial p}{\\partial y}$.',
+        optionExplanations: {
+          a: 'Errata: ha il segno opposto (varrebbe se $\\gamma$ fosse orientata in senso orario).',
+          b: 'Errata: scambia le variabili di derivazione (corrisponde al teorema della divergenza, non del rotore).',
+          c: 'Corretta: è l\'enunciato esatto della formula di Gauss-Green.',
+          d: 'Errata: ha il segno $+$ anziché $-$.'
+        },
+        modifiedNote: 'Ripulita formattazione LaTeX corrotta dall\'OCR nel PDF originale.'
+      },
+      {
+        id: 'S07-12',
+        week: '07',
+        number: 12,
+        question: 'Quale delle seguenti affermazioni, riguardo a una 1-forma differenziale $\\omega$ di classe $C^1$, è FALSA?',
+        options: [
+          { label: 'a', text: 'Se $\\omega$ è esatta $\\implies \\omega$ è chiusa' },
+          { label: 'b', text: 'La chiusura è condizione necessaria ma non sufficiente per l\'esattezza di $\\omega$' },
+          { label: 'c', text: 'Se il campo vettoriale corrispondente è conservativo, allora $\\omega$ è chiusa' },
+          { label: 'd', text: '$\\omega$ è esatta se e solo se è chiusa' }
+        ],
+        correct: 'd',
+        generalExplanation: 'L\'equivalenza "esatta $\\iff$ chiusa" vale solo sotto ulteriori ipotesi topologiche sul dominio (es. aperto semplicemente connesso), non in generale.',
+        optionExplanations: {
+          a: 'Vero: segue dal teorema di Schwarz sulle derivate seconde miste del potenziale.',
+          b: 'Vero: riassume esattamente il rapporto generale tra chiusura ed esattezza.',
+          c: 'Vero: campo conservativo equivale a 1-forma esatta, che implica $\\omega$ chiusa.',
+          d: 'Falso (risposta corretta): manca l\'ipotesi che il dominio sia semplicemente connesso.'
+        }
+      },
+      {
+        id: 'S07-13',
+        week: '07',
+        number: 13,
+        question: 'La giusta scrittura della forma differenziale del differenziale $df$ di una funzione $f(x,y,z)$ differenziabile è:',
+        options: [
+          { label: 'a', text: '$\\frac{\\partial f}{\\partial x}\\,dx + \\frac{\\partial f}{\\partial y}\\,dy + \\frac{\\partial f}{\\partial z}\\,dz$' },
+          { label: 'b', text: '$\\frac{\\partial f}{\\partial x}\\,\\partial x - \\frac{\\partial f}{\\partial y}\\,\\partial y - \\frac{\\partial f}{\\partial z}\\,\\partial z$' },
+          { label: 'c', text: '$\\frac{\\partial f}{\\partial y}\\,\\partial x + \\frac{\\partial f}{\\partial z}\\,\\partial y + \\frac{\\partial f}{\\partial x}\\,\\partial z$' },
+          { label: 'd', text: '$df$ non è una forma differenziale' }
+        ],
+        correct: 'a',
+        generalExplanation: 'Il differenziale $df$ si esprime nella base duale $\\{dx, dy, dz\\}$ con coefficienti dati dalle derivate parziali rispetto alle rispettive variabili.',
+        optionExplanations: {
+          a: 'Corretta: è la definizione canonica di differenziale totale.',
+          b: 'Errata: usa i simboli di derivata parziale $\\partial x$ al posto dei differenziali $dx$ e sbaglia i segni.',
+          c: 'Errata: permuta ciclicamente le derivate e usa $\\partial x, \\partial y, \\partial z$.',
+          d: 'Errata: $df$ è il prototipo stesso di 1-forma differenziale esatta.'
+        }
+      },
+      {
+        id: 'S07-14',
+        week: '07',
+        number: 14,
+        question: 'Date due curve equivalenti $\\gamma$ e $\\eta$ percorse con versi di percorrenza opposti, l\'integrale curvilineo di una 1-forma $\\omega$ calcolato lungo le due curve soddisfa:',
+        options: [
+          { label: 'a', text: '$\\int_\\gamma \\omega = \\int_\\eta \\omega$' },
+          { label: 'b', text: '$\\int_\\gamma \\omega = -\\int_\\eta \\omega$' },
+          { label: 'c', text: '$\\int_\\gamma \\omega < \\int_\\eta \\omega$' },
+          { label: 'd', text: '$\\int_\\gamma \\omega > \\int_\\eta \\omega$' }
+        ],
+        correct: 'b',
+        generalExplanation: 'L\'integrale di una 1-forma differenziale è orientato: invertendo il verso di percorrenza della curva ($\\eta = -\\gamma$), il vettore tangente cambia segno ($\\eta\'(s) = -\\gamma\'(t)$) e quindi il lavoro cambia segno.',
+        optionExplanations: {
+          a: 'Errata: l\'invarianza vale per l\'integrale curvilineo di prima specie (in $ds$), non per le forme differenziali.',
+          b: 'Corretta: cambiare orientamento inverte il segno dell\'integrale.',
+          c: 'Errata: non vale una disuguaglianza fissa (dipende dal segno di $\\int_\\gamma \\omega$).',
+          d: 'Errata: come sopra, se $\\int_\\gamma \\omega < 0$ si avrebbe l\'opposto.'
+        },
+        modifiedNote: 'Ripuliti simboli $\\gamma, \\eta$ corrotti dall\'OCR nel PDF originale.'
+      },
+      {
+        id: 'S07-15',
+        week: '07',
+        number: 15,
+        question: 'Se $\\omega = df$ è una 1-forma esatta su un aperto $A$, allora:',
+        options: [
+          { label: 'a', text: '$f$ è l\'unica primitiva di $\\omega$' },
+          { label: 'b', text: '$\\omega$ è una primitiva di $f$' },
+          { label: 'c', text: '$f$ è una primitiva di $\\omega$' },
+          { label: 'd', text: '$\\omega$ non è una forma chiusa' }
+        ],
+        correct: 'c',
+        generalExplanation: 'Per definizione, una funzione $f \\in C^1(A)$ tale che $df = \\omega$ si chiama primitiva (o potenziale) della forma differenziale $\\omega$.',
+        optionExplanations: {
+          a: 'Errata: se $f$ è una primitiva, anche $f + c$ (con $c \\in \\mathbb{R}$ costante su ciascuna componente connessa di $A$) è una primitiva.',
+          b: 'Errata: scambia i ruoli: $\\omega$ è il differenziale di $f$, non la sua primitiva.',
+          c: 'Corretta: $f$ è una primitiva di $\\omega$.',
+          d: 'Errata: se $\\omega \\in C^1$ è esatta, è necessariamente chiusa.'
+        }
+      },
+      {
+        id: 'S07-16',
+        week: '07',
+        number: 16,
+        question: 'Si consideri la 1-forma differenziale $\\omega = \\frac{-y}{x^2+y^2}\\,dx + \\frac{x}{x^2+y^2}\\,dy$ definita su $A = \\mathbb{R}^2 \\setminus \\{(0,0)\\}$. Quale delle seguenti affermazioni è vera?',
+        options: [
+          { label: 'a', text: '$\\omega$ è chiusa su $A$, ma non è esatta poiché $\\oint_\\gamma \\omega = 2\\pi \\neq 0$ lungo la circonferenza unitaria percorsa in senso antiorario' },
+          { label: 'b', text: '$\\omega$ è esatta su $A$, con potenziale $f(x,y) = \\arctan(y/x)$' },
+          { label: 'c', text: '$\\omega$ non è chiusa su $A$' },
+          { label: 'd', text: '$\\omega$ è esatta su $A$ perché $A$ è semplicemente connesso' }
+        ],
+        correct: 'a',
+        generalExplanation: 'Un calcolo diretto mostra che $\\frac{\\partial p}{\\partial y} = \\frac{y^2 - x^2}{(x^2+y^2)^2} = \\frac{\\partial q}{\\partial x}$ su tutto $A$, quindi $\\omega$ è chiusa. Tuttavia, lungo $\\gamma(t) = (\\cos t, \\sin t)$ ($t \\in [0,2\\pi]$) si ottiene $\\oint_\\gamma \\omega = \\int_0^{2\\pi} (\\sin^2 t + \\cos^2 t)\\,dt = 2\\pi \\neq 0$, il che esclude l\'esattezza su $A$.',
+        optionExplanations: {
+          a: 'Corretta: è il controesempio fondamentale al Lemma di Poincaré su domini non semplicemente connessi.',
+          b: 'Errata: $\\arctan(y/x)$ non è nemmeno definita sull\'asse $x = 0$ e non è prolungabile con continuità a un potenziale globale su $A$ (l\'angolo polare $\\theta$ ha un salto di $2\\pi$).',
+          c: 'Errata: le derivate incrociate coincidono ovunque in $A$.',
+          d: 'Errata: $\\mathbb{R}^2 \\setminus \\{(0,0)\\}$ ha un "buco" nell\'origine e non è semplicemente connesso.'
+        },
+        modifiedNote: 'Sostituita domanda duplicata con Q12; inserito il controesempio canonico della forma vortice su $\\mathbb{R}^2 \\setminus \\{(0,0)\\}$.'
+      },
+      {
+        id: 'S07-17',
+        week: '07',
+        number: 17,
+        question: 'Come conseguenza delle formule di Gauss-Green nel piano, quale dei seguenti integrali curvilinei calcola l\'area di un dominio regolare $D \\subset \\mathbb{R}^2$ la cui frontiera $\\partial D$ è percorsa in senso antiorario?',
+        options: [
+          { label: 'a', text: '$\\frac{1}{2}\\oint_{\\partial D} (x\\,dy - y\\,dx)$' },
+          { label: 'b', text: '$\\frac{1}{2}\\oint_{\\partial D} (x\\,dx + y\\,dy)$' },
+          { label: 'c', text: '$\\oint_{\\partial D} (y\\,dx + x\\,dy)$' },
+          { label: 'd', text: '$\\frac{1}{2}\\oint_{\\partial D} (y\\,dy - x\\,dx)$' }
+        ],
+        correct: 'a',
+        generalExplanation: 'Applicando Gauss-Green a $p(x,y) = -y$ e $q(x,y) = x$ si ha $\\oint_{\\partial D} (-y\\,dx + x\\,dy) = \\iint_D \\left(\\frac{\\partial x}{\\partial x} - \\frac{\\partial (-y)}{\\partial y}\\right)\\,dx\\,dy = \\iint_D (1 + 1)\\,dx\\,dy = 2\\operatorname{Area}(D)$; dividendo per $2$ si ottiene l\'area di $D$.',
+        optionExplanations: {
+          a: 'Corretta: $\\frac{1}{2}\\oint_{\\partial D} (x\\,dy - y\\,dx) = \\operatorname{Area}(D)$.',
+          b: 'Errata: $x\\,dx + y\\,dy = d\\left(\\frac{x^2+y^2}{2}\\right)$ è esatta, quindi l\'integrale lungo $\\partial D$ vale $0$.',
+          c: 'Errata: $y\\,dx + x\\,dy = d(xy)$ è esatta, quindi l\'integrale lungo $\\partial D$ vale $0$.',
+          d: 'Errata: $y\\,dy - x\\,dx = d\\left(\\frac{y^2-x^2}{2}\\right)$ è esatta, quindi l\'integrale vale $0$.'
+        },
+        modifiedNote: 'Sostituita domanda duplicata identica a Q11; inserita l\'applicazione di Gauss-Green al calcolo dell\'area.'
+      },
+      {
+        id: 'S07-18',
+        week: '07',
+        number: 18,
+        question: 'Sia $V(x,y,z) = (\\arctan(2xz), \\; y\\sin^2(3x), \\; x^3y^2z)$ un campo vettoriale. La sua divergenza vale:',
+        options: [
+          { label: 'a', text: '$\\nabla \\cdot V = \\frac{2z}{1 + 4x^2z^2} + \\sin^2(3x) + x^3y^2$' },
+          { label: 'b', text: '$\\nabla \\cdot V = \\frac{2x}{1 + 4x^2z^2} + \\sin^2(3x) + x^3y^2$' },
+          { label: 'c', text: '$\\nabla \\cdot V = \\frac{z}{1 + 4x^2z^2} + \\sin^2(3x) + x^3y^2$' },
+          { label: 'd', text: '$\\nabla \\cdot V = \\frac{2z}{1 + 4x^2z^2} + 3\\sin^2(3x) + x^3y^2$' }
+        ],
+        correct: 'a',
+        generalExplanation: 'Calcoliamo le tre derivate parziali: $\\frac{\\partial}{\\partial x}\\arctan(2xz) = \\frac{1}{1+(2xz)^2}\\cdot 2z = \\frac{2z}{1+4x^2z^2}$; $\\frac{\\partial}{\\partial y}(y\\sin^2(3x)) = \\sin^2(3x)$ (poiché $\\sin^2(3x)$ non dipende da $y$); $\\frac{\\partial}{\\partial z}(x^3y^2z) = x^3y^2$.',
+        optionExplanations: {
+          a: 'Corretta: somma esatta delle tre derivate parziali.',
+          b: 'Errata: derivando $2xz$ rispetto a $x$ scrive $2x$ invece di $2z$.',
+          c: 'Errata: dimentica il fattore $2$ nella derivata di $2xz$.',
+          d: 'Errata: moltiplica per $3$ il termine $\\sin^2(3x)$ come se avesse derivato rispetto a $x$.'
+        }
+      },
+      {
+        id: 'S07-19',
+        week: '07',
+        number: 19,
+        question: 'Quanto vale $\\nabla \\times (\\nabla f)$, con $f$ campo scalare di classe $C^2$ definito in un aperto di $\\mathbb{R}^3$?',
+        options: [
+          { label: 'a', text: '$\\nabla f$' },
+          { label: 'b', text: '$\\nabla^2 f$' },
+          { label: 'c', text: '$\\mathbf{0}$ (vettore nullo)' },
+          { label: 'd', text: 'Nessuna delle precedenti' }
+        ],
+        correct: 'c',
+        generalExplanation: 'Il rotore di un campo gradiente $\\nabla f$ con $f \\in C^2$ ha componenti date dalle differenze delle derivate seconde incrociate ($\\partial_y \\partial_z f - \\partial_z \\partial_y f$, ecc.), che sono tutte nulle per il teorema di Schwarz.',
+        optionExplanations: {
+          a: 'Errata: il rotore annulla ogni campo gradiente.',
+          b: 'Errata: $\\nabla^2 f = \\Delta f = \\nabla \\cdot (\\nabla f)$ è la divergenza del gradiente (il laplaciano), non il rotore.',
+          c: 'Corretta: ogni campo conservativo di classe $C^1$ è irrotazionale.',
+          d: 'Errata: la risposta corretta è la (c).'
+        }
+      },
+      {
+        id: 'S07-20',
+        week: '07',
+        number: 20,
+        question: 'Sia $\\omega$ una forma differenziale di grado $1$ e di classe $C^0$ definita su un aperto connesso $A \\subset \\mathbb{R}^n$. Quale delle seguenti affermazioni è equivalente alla condizione che l\'integrale di $\\omega$ lungo qualsiasi curva chiusa, regolare a tratti e contenuta in $A$, sia nullo? Selezionare la risposta più completa.',
+        options: [
+          { label: 'a', text: '$\\omega$ è esatta' },
+          { label: 'b', text: 'L\'integrale di $\\omega$ lungo due qualsiasi curve regolari a tratti, contenute in $A$ e aventi gli stessi estremi iniziale e finale, è uguale' },
+          { label: 'c', text: 'Entrambe le risposte (a) e (b) sono corrette' },
+          { label: 'd', text: 'Nessuna delle precedenti è corretta' }
+        ],
+        correct: 'c',
+        generalExplanation: 'Per il teorema di caratterizzazione delle 1-forme esatte su un aperto connesso $A$, le tre proprietà (esattezza, indipendenza dal cammino a parità di estremi, e nullità su tutti i cammini chiusi) sono tra loro equivalenti.',
+        optionExplanations: {
+          a: 'Parzialmente corretta, ma incompleta rispetto alla (c).',
+          b: 'Parzialmente corretta, ma incompleta rispetto alla (c).',
+          c: 'Corretta: sia (a) sia (b) sono condizioni equivalenti alla nullità sulle curve chiuse.',
+          d: 'Errata: entrambe (a) e (b) sono vere.'
+        }
+      },
+      {
+        id: 'S07-21',
+        week: '07',
+        number: 21,
+        question: 'Qual è il significato fisico della divergenza di un campo vettoriale $\\mathbf{F}$?',
+        options: [
+          { label: 'a', text: 'Misura la variazione della direzione del campo lungo una curva' },
+          { label: 'b', text: 'Densità locale di flusso uscente da un volume infinitesimo (intensità di sorgenti o pozzi)' },
+          { label: 'c', text: 'Rappresenta il modulo del campo vettoriale in un punto' },
+          { label: 'd', text: 'Misura la tendenza del campo a ruotare localmente' }
+        ],
+        correct: 'b',
+        generalExplanation: 'Dal teorema della divergenza segue $\\operatorname{div}\\mathbf{F}(P) = \\lim_{|V| \\to 0} \\frac{1}{|V|}\\iint_{\\partial V} \\mathbf{F} \\cdot \\mathbf{n}\\,dS$, che rappresenta il flusso netto uscente per unità di volume attorno a $P$.',
+        optionExplanations: {
+          a: 'Errata: riguarda la curvatura/derivata direzionale lungo una traiettoria.',
+          b: 'Corretta: $\\operatorname{div}\\mathbf{F} > 0$ indica una sorgente locale, $\\operatorname{div}\\mathbf{F} < 0$ un pozzo.',
+          c: 'Errata: il modulo è $\\|\\mathbf{F}\\| = \\sqrt{F_1^2 + F_2^2 + F_3^2}$.',
+          d: 'Errata: questo è il significato fisico del rotore, non della divergenza.'
+        }
+      },
+      {
+        id: 'S07-22',
+        week: '07',
+        number: 22,
+        question: 'Qual è il significato fisico del rotore di un campo vettoriale $\\mathbf{F}$?',
+        options: [
+          { label: 'a', text: 'Misura il flusso netto uscente da un volume infinitesimo' },
+          { label: 'b', text: 'Esprime la densità di circuitazione locale, cioè quanto il campo tende a ruotare attorno a un elemento infinitesimo di superficie' },
+          { label: 'c', text: 'Rappresenta la variazione del modulo del campo lungo una traiettoria' },
+          { label: 'd', text: 'Misura l\'intensità delle sorgenti e dei pozzi del campo vettoriale' }
+        ],
+        correct: 'b',
+        generalExplanation: 'Dal teorema di Stokes segue $(\\nabla \\times \\mathbf{F})(P) \\cdot \\mathbf{n} = \\lim_{|\\Sigma| \\to 0} \\frac{1}{|\\Sigma|}\\oint_{\\partial \\Sigma} \\mathbf{F} \\cdot d\\mathbf{r}$, che misura la vorticità/rotazione infinitesima del campo attorno all\'asse $\\mathbf{n}$.',
+        optionExplanations: {
+          a: 'Errata: è il significato della divergenza.',
+          b: 'Corretta: rappresenta il doppio della velocità angolare locale in fluidodinamica.',
+          c: 'Errata: non corrisponde al rotore.',
+          d: 'Errata: descrive la divergenza.'
+        }
+      },
+      {
+        id: 'S07-23',
+        week: '07',
+        number: 23,
+        question: 'Quale delle seguenti condizioni è necessaria e sufficiente affinché un insieme aperto $A \\subset \\mathbb{R}^n$ sia stellato?',
+        options: [
+          { label: 'a', text: '$\\forall x \\in A, \\; \\forall y \\in A, \\; [x, y] \\subseteq A$' },
+          { label: 'b', text: '$\\exists x_0 \\in A \\text{ tale che } \\forall y \\in A, \\; [x_0, y] \\subseteq A$' },
+          { label: 'c', text: '$\\forall x \\in A, \\; \\exists y \\in A \\setminus \\{x\\} \\text{ tale che } [x, y] \\subseteq A$' },
+          { label: 'd', text: '$\\exists x_0 \\in A \\text{ tale che } \\exists y \\in A \\setminus \\{x_0\\} \\text{ tale che } [x_0, y] \\subseteq A$' }
+        ],
+        correct: 'b',
+        generalExplanation: 'Un insieme $A$ è stellato se esiste almeno un punto privilegiato $x_0 \\in A$ (detto centro) dal quale è possibile raggiungere ogni altro punto $y \\in A$ tramite un segmento intero contenuto in $A$.',
+        optionExplanations: {
+          a: 'Errata: questa è la condizione di convessità (sufficiente ma non necessaria: ogni convesso è stellato, ma non viceversa).',
+          b: 'Corretta: è la definizione esatta di insieme stellato.',
+          c: 'Errata: è verificata da qualsiasi insieme aperto (basta prendere $y$ in una pallina centrata in $x$ contenuta in $A$).',
+          d: 'Errata: basta che esista un solo segmento in $A$, condizione banalmente vera per ogni aperto non vuoto.'
+        },
+        modifiedNote: 'Differenziate le opzioni (c) e (d) che erano duplicate identiche nel PDF originale.'
+      },
+      {
+        id: 'S07-24',
+        week: '07',
+        number: 24,
+        question: 'Si consideri la 1-forma differenziale $\\omega = \\frac{x}{x^2+y^2}\\,dx + \\frac{y}{x^2+y^2}\\,dy$ definita sull\'aperto $A = \\mathbb{R}^2 \\setminus \\{(0,0)\\}$. Quale delle seguenti affermazioni è vera?',
+        options: [
+          { label: 'a', text: '$\\omega$ è chiusa ma non è esatta, poiché $A$ non è semplicemente connesso' },
+          { label: 'b', text: '$\\omega$ è esatta su $A$, con potenziale $f(x,y) = \\frac{1}{2}\\ln(x^2 + y^2)$' },
+          { label: 'c', text: '$\\omega$ non è chiusa su $A$' },
+          { label: 'd', text: 'L\'integrale di $\\omega$ lungo la circonferenza unitaria percorsa in senso antiorario vale $2\\pi$' }
+        ],
+        correct: 'b',
+        generalExplanation: 'Calcolando il gradiente di $f(x,y) = \\frac{1}{2}\\ln(x^2+y^2) = \\ln\\sqrt{x^2+y^2}$ su $A = \\mathbb{R}^2 \\setminus \\{(0,0)\\}$ si trova $\\frac{\\partial f}{\\partial x} = \\frac{x}{x^2+y^2}$ e $\\frac{\\partial f}{\\partial y} = \\frac{y}{x^2+y^2}$. Anche se $A$ non è semplicemente connesso, la non semplice connessione non impedisce a una forma chiusa di poter essere comunque esatta.',
+        optionExplanations: {
+          a: 'Errata: la semplice connessione è condizione sufficiente, non necessaria per l\'esattezza.',
+          b: 'Corretta: $\\omega = df$ globalmente su tutto $A$.',
+          c: 'Errata: essendo esatta e $C^\\infty$, è anche chiusa.',
+          d: 'Errata: essendo esatta, l\'integrale lungo qualsiasi curva chiusa in $A$ vale $0$ (il valore $2\\pi$ vale per la forma vortice $\\frac{-y\\,dx + x\\,dy}{x^2+y^2}$, non per questa forma radiale).'
+        }
+      },
+      {
+        id: 'S07-25',
+        week: '07',
+        number: 25,
+        question: 'Quale delle seguenti affermazioni su una 1-forma differenziale $\\omega = \\sum_{j=1}^n \\omega_j(x)\\,dx_j$, definita su un aperto $A \\subset \\mathbb{R}^n$, è FALSA?',
+        options: [
+          { label: 'a', text: 'A ogni punto $x \\in A$ associa una forma lineare $\\omega(x): \\mathbb{R}^n \\to \\mathbb{R}$' },
+          { label: 'b', text: 'Può essere scritta come $\\omega = \\sum_{j=1}^n a_j(x)\\,dx_j$' },
+          { label: 'c', text: 'I differenziali $dx_j$ sono la base duale della base canonica di $\\mathbb{R}^n$ e generano lo spazio duale $(\\mathbb{R}^n)^*$ delle forme lineari su $\\mathbb{R}^n$' },
+          { label: 'd', text: 'Ogni 1-forma differenziale è il differenziale $df$ di una funzione $f$' }
+        ],
+        correct: 'd',
+        generalExplanation: 'Solo le 1-forme esatte possono essere scritte come differenziale $df$ di una funzione scalare $f$; la maggior parte delle 1-forme non è nemmeno chiusa.',
+        optionExplanations: {
+          a: 'Vero: per definizione, una 1-forma è un campo di covettori (funzionali lineari sullo spazio tangente).',
+          b: 'Vero: è la rappresentazione in coordinate cartesiane.',
+          c: 'Vero: $dx_j(\\mathbf{e}_i) = \\delta_{ij}$, quindi $\\{dx_1, \\dots, dx_n\\}$ è la base duale canonica.',
+          d: 'Falso (risposta corretta): vale esclusivamente per le forme esatte.'
+        }
+      },
+      {
+        id: 'S07-26',
+        week: '07',
+        number: 26,
+        question: 'Sia $\\omega$ una 1-forma differenziale di classe $C^1$ su un aperto $A \\subseteq \\mathbb{R}^2$. Quale delle seguenti affermazioni è corretta?',
+        options: [
+          { label: 'a', text: '$\\omega$ chiusa $\\implies \\omega$ esatta' },
+          { label: 'b', text: 'Se $A = \\mathbb{R}^2 \\setminus \\{(0,0)\\}$, allora $\\omega$ chiusa $\\implies \\omega$ esatta' },
+          { label: 'c', text: '$\\omega$ chiusa $\\implies \\oint_\\gamma \\omega = 0$ per ogni curva chiusa $\\gamma$ regolare a tratti contenuta in $A$' },
+          { label: 'd', text: 'Se $A$ è stellato, allora $\\omega$ chiusa $\\implies \\omega$ esatta' }
+        ],
+        correct: 'd',
+        generalExplanation: 'Ogni aperto stellato è semplicemente connesso, quindi per il Lemma di Poincaré su un aperto stellato ogni 1-forma differenziale chiusa di classe $C^1$ è esatta.',
+        optionExplanations: {
+          a: 'Errata: falsa se $A$ ha dei buchi.',
+          b: 'Errata: proprio su $\\mathbb{R}^2 \\setminus \\{(0,0)\\}$ la forma vortice è chiusa ma non esatta.',
+          c: 'Errata: la nullità su ogni curva chiusa equivale all\'esattezza, non alla semplice chiusura.',
+          d: 'Corretta: è il Lemma di Poincaré sugli aperti stellati.'
+        },
+        modifiedNote: 'Ripulite frecce di implicazione e simboli corrotti dall\'OCR nel PDF originale.'
+      },
+      {
+        id: 'S07-27',
+        week: '07',
+        number: 27,
+        question: 'Sia $\\omega$ una 1-forma differenziale esatta su un aperto $A \\subset \\mathbb{R}^n$, e sia $\\gamma$ una curva regolare a tratti contenuta in $A$ tale che $\\int_\\gamma \\omega = 5$. Quanto vale l\'integrale di $\\omega$ lungo la curva $-\\gamma$ (stesso sostegno, verso di percorrenza opposto)?',
+        options: [
+          { label: 'a', text: '$-5$' },
+          { label: 'b', text: '$0$' },
+          { label: 'c', text: 'Non è possibile determinarlo senza conoscere l\'espressione esplicita di $\\omega$' },
+          { label: 'd', text: '$5$' }
+        ],
+        correct: 'a',
+        generalExplanation: 'Invertendo l\'orientamento di una curva, l\'integrale della 1-forma cambia segno: $\\int_{-\\gamma} \\omega = -\\int_\\gamma \\omega = -5$. (Se invece si concatenasse $\\gamma$ con $-\\gamma$, formando un cammino chiuso, l\'integrale totale sarebbe $5 + (-5) = 0$).',
+        optionExplanations: {
+          a: 'Corretta: $\\int_{-\\gamma} \\omega = -\\int_\\gamma \\omega = -5$.',
+          b: 'Errata: varrebbe $0$ se la curva $\\gamma$ fosse chiusa, mentre qui $\\int_\\gamma \\omega = 5 \\neq 0$.',
+          c: 'Errata: la proprietà $\\int_{-\\gamma} \\omega = -\\int_\\gamma \\omega$ vale per qualsiasi 1-forma integrabile indipendentemente dalla sua espressione.',
+          d: 'Errata: dimentica il cambio di segno dovuto all\'inversione del verso di percorrenza.'
+        },
+        modifiedNote: 'Ricostruito l\'enunciato dell\'ultima domanda di Settimana 07 troncata dal PDF ("27.5" con opzioni -5, 0, non determinabile).'
+      },
+
+      // ==========================================
+      // SETTIMANA 08: EQUAZIONI DIFFERENZIALI (21 domande)
+      // ==========================================
+      {
+        id: 'S08-01',
+        week: '08',
+        number: 1,
+        question: 'Dato il problema di Cauchy $u\'(t) = f(t, u(t))$ e $u(t_0) = u_0$, con $u: I \\to \\mathbb{R}$, quale delle seguenti condizioni è sufficiente a garantire l\'esistenza e l\'unicità locale della soluzione?',
+        options: [
+          { label: 'a', text: 'La continuità di $f(t,u)$ in un intorno di $(t_0, u_0)$' },
+          { label: 'b', text: 'La continuità di $f(t,u)$ e la sua Lipschitzianità locale rispetto alla variabile $u$ in un intorno di $(t_0, u_0)$' },
+          { label: 'c', text: 'La derivabilità di $f$ rispetto a $t$, indipendentemente dal comportamento rispetto a $u$' },
+          { label: 'd', text: 'Che $f(t, u(t))$ sia limitata e integrabile secondo Riemann su $I$' }
+        ],
+        correct: 'b',
+        generalExplanation: 'È il Teorema di Cauchy-Lipschitz (o Picard-Lindelöf) locale: la continuità congiunta garantisce l\'esistenza (Peano), mentre la Lipschitzianità locale in $u$ garantisce la contrazione dell\'operatore integrale di Volterra e quindi l\'unicità.',
+        optionExplanations: {
+          a: 'Errata: la sola continuità garantisce l\'esistenza (Teorema di Peano), ma non l\'unicità (es. $u\' = \\sqrt{|u|}, u(0)=0$).',
+          b: 'Corretta: sono le ipotesi esatte del teorema di esistenza e unicità locale.',
+          c: 'Errata: l\'unicità dipende dalla regolarità rispetto alla variabile di stato $u$, non rispetto al tempo $t$.',
+          d: 'Errata: non garantisce né esistenza né unicità.'
+        }
+      },
+      {
+        id: 'S08-02',
+        week: '08',
+        number: 2,
+        question: 'Dato un problema di Cauchy $y\' = F(t,y)$ con $y(t_0) = y_0$, quale delle seguenti affermazioni è vera?',
+        options: [
+          { label: 'a', text: 'Se $F$ è continua, la soluzione del problema di Cauchy è sempre unica' },
+          { label: 'b', text: 'Se $F$ è di classe $C^5$, ogni soluzione dell\'equazione differenziale è almeno di classe $C^6$' },
+          { label: 'c', text: 'Due soluzioni distinte possono intersecarsi in un punto anche sotto le ipotesi del teorema di esistenza e unicità locale, su un intervallo comune' },
+          { label: 'd', text: 'L\'esistenza locale di una soluzione implica necessariamente la sua esistenza globale' }
+        ],
+        correct: 'b',
+        generalExplanation: 'Per regolarizzazione (bootstrap): se $y$ è soluzione, $y$ è derivabile quindi $C^0$; allora $y\'(t) = F(t, y(t))$ è composizione di funzioni $C^0$, quindi $y \\in C^1$; reiterando il ragionamento 5 volte si ottiene $y\' \\in C^5 \\implies y \\in C^6$.',
+        optionExplanations: {
+          a: 'Errata: controesempio $y\' = y^{2/3}, y(0)=0$ ammette infinite soluzioni.',
+          b: 'Corretta: una soluzione di un\'EDO del primo ordine con secondo membro $C^k$ è automaticamente di classe $C^{k+1}$.',
+          c: 'Errata: se due soluzioni si intersecassero in $(t^*, y^*)$, entrambe risolverebbero lo stesso problema di Cauchy in $t^*$, violando l\'unicità locale.',
+          d: 'Errata: la soluzione può esplodere in tempo finito (blow-up).'
+        }
+      },
+      {
+        id: 'S08-03',
+        week: '08',
+        number: 3,
+        question: 'Considerata l\'equazione differenziale del secondo ordine in $y(x)$: $y\'\' - 2y = x^3 + 5$, qual è la sua equazione omogenea associata?',
+        options: [
+          { label: 'a', text: '$y\'\' - 2y = 5$' },
+          { label: 'b', text: '$y\'\' + 2y = 0$' },
+          { label: 'c', text: '$y\'\' - 2y = 0$' },
+          { label: 'd', text: '$y\'\' = x^3 + 5$' }
+        ],
+        correct: 'c',
+        generalExplanation: 'L\'equazione omogenea associata a un\'equazione differenziale lineare $L[y] = g(x)$ si ottiene ponendo identicamente uguale a zero il termine noto (forzante) $g(x)$.',
+        optionExplanations: {
+          a: 'Errata: mantiene il termine costante $5$ al secondo membro.',
+          b: 'Errata: cambia il segno del coefficiente di $y$.',
+          c: 'Corretta: azzera il termine forzante $x^3 + 5$ lasciando intatto l\'operatore lineare a primo membro.',
+          d: 'Errata: elimina il termine $-2y$ invece del termine noto.'
+        }
+      },
+      {
+        id: 'S08-04',
+        week: '08',
+        number: 4,
+        question: 'Per quale di queste equazioni, fissato un generico dato iniziale $(t_0, y_0)$, NON è garantita la validità del teorema di esistenza e unicità globale su tutto $\\mathbb{R}$?',
+        options: [
+          { label: 'a', text: '$y\' = y^2$' },
+          { label: 'b', text: '$y\' = t^2$' },
+          { label: 'c', text: '$y\' = -3y$' },
+          { label: 'd', text: '$y\' = \\cos(y)$' }
+        ],
+        correct: 'a',
+        generalExplanation: 'Il teorema di esistenza e unicità globale richiede che $f(t,y)$ sia globalmente Lipschitziana in $y$ (o sublineare: $|f(t,y)| \\le A(t)|y| + B(t)$). La funzione $f(t,y) = y^2$ cresce quadraticamente e infatti per $y_0 > 0$ la soluzione $y(t) = \\frac{y_0}{1 - y_0(t-t_0)}$ esplode all\'istante finito $t = t_0 + \\frac{1}{y_0}$.',
+        optionExplanations: {
+          a: 'Corretta: $y^2$ non è globalmente Lipschitziana in $y$ e le soluzioni esplodono in tempo finito.',
+          b: 'Errata: non dipende da $y$ (costante di Lipschitz $L = 0$), soluzione globale $y(t) = y_0 + \\frac{t^3 - t_0^3}{3}$.',
+          c: 'Errata: lineare in $y$ con $L = 3$, soluzione globale $y(t) = y_0 e^{-3(t-t_0)}$.',
+          d: 'Errata: $\\cos(y)$ ha derivata limitata ($|\\sin y| \\le 1$, quindi $L = 1$), dunque la soluzione è globale.'
+        }
+      },
+      {
+        id: 'S08-05',
+        week: '08',
+        number: 5,
+        question: 'Qual è la forma generale della soluzione per l\'equazione dell\'oscillatore armonico semplice $y\'\' + 4\\omega^2 y = 0$, con $\\omega > 0$?',
+        options: [
+          { label: 'a', text: '$y(t) = A\\cos(\\omega t + \\varphi)$' },
+          { label: 'b', text: '$y(t) = A\\cos(4\\omega t + \\varphi)$' },
+          { label: 'c', text: '$y(t) = c_1 e^{2\\omega t} + c_2 e^{-2\\omega t}$' },
+          { label: 'd', text: '$y(t) = A\\cos(2\\omega t + \\varphi)$' }
+        ],
+        correct: 'd',
+        generalExplanation: 'Il polinomio caratteristico è $\\lambda^2 + 4\\omega^2 = 0$, le cui radici sono $\\lambda = \\pm 2i\\omega$. La pulsazione propria dell\'oscillatore è quindi $\\Omega = \\sqrt{4\\omega^2} = 2\\omega$, da cui $y(t) = c_1\\cos(2\\omega t) + c_2\\sin(2\\omega t) = A\\cos(2\\omega t + \\varphi)$.',
+        optionExplanations: {
+          a: 'Errata: corrisponde all\'equazione $y\'\' + \\omega^2 y = 0$.',
+          b: 'Errata: non estrae la radice quadrata di $4$.',
+          c: 'Errata: è la soluzione di $y\'\' - 4\\omega^2 y = 0$ (segno meno).',
+          d: 'Corretta: pulsazione $\\sqrt{4\\omega^2} = 2\\omega$.'
+        }
+      },
+      {
+        id: 'S08-06',
+        week: '08',
+        number: 6,
+        question: 'Quale delle seguenti equazioni differenziali corrisponde alla descrizione: «lineare, del terzo ordine, a coefficienti costanti»?',
+        options: [
+          { label: 'a', text: '$y\'\'\' + t \\cdot y = \\cos(t)$' },
+          { label: 'b', text: '$(y\')^3 - 3y\'\' + y = 0$' },
+          { label: 'c', text: '$y\'\' - 5y\' + t^3 + 3t = 0$' },
+          { label: 'd', text: '$2y\'\'\' - 3y\' + y = 0$' }
+        ],
+        correct: 'd',
+        generalExplanation: 'L\'ordine è il massimo ordine di derivazione che compare ($y\'\'\' \\implies$ terzo ordine); la linearità richiede che $y$ e le sue derivate compaiano al primo grado; i coefficienti costanti richiedono che i moltiplicatori di $y, y\', y\'\', y\'\'\'$ siano numeri reali indipendenti da $t$.',
+        optionExplanations: {
+          a: 'Errata: è del terzo ordine e lineare, ma il coefficiente di $y$ è $t$ (coefficienti variabili).',
+          b: 'Errata: è non lineare per la presenza di $(y\')^3$, ed è del secondo ordine.',
+          c: 'Errata: è del secondo ordine (il termine $t^3$ riguarda la variabile indipendente, non l\'ordine di derivazione).',
+          d: 'Corretta: derivata massima $y\'\'\'$ (terzo ordine), lineare e con coefficienti costanti $2, 0, -3, 1$.'
+        },
+        modifiedNote: 'Corretto refuso nell\'opzione (d) del PDF originale ("$2y\'\'$ " → "$2y\'\'\'$") affinché l\'equazione sia effettivamente del terzo ordine.'
+      },
+      {
+        id: 'S08-07',
+        week: '08',
+        number: 7,
+        question: 'La soluzione del problema di Cauchy $\\begin{cases} y\' = e^{-x} \\\\ y(0) = 5 \\end{cases}$ è:',
+        options: [
+          { label: 'a', text: '$y = -e^{-x} + 6$' },
+          { label: 'b', text: '$y = -e^{-x} + 4$' },
+          { label: 'c', text: '$y = e^{-x} + 4$' },
+          { label: 'd', text: '$y = -e^{-x} + 5$' }
+        ],
+        correct: 'a',
+        generalExplanation: 'Integrando si ha $y(x) = \\int e^{-x}\\,dx = -e^{-x} + c$. Imponendo $y(0) = 5$ si ottiene $-e^0 + c = 5 \\implies -1 + c = 5 \\implies c = 6$.',
+        optionExplanations: {
+          a: 'Corretta: $y\'(x) = e^{-x}$ e $y(0) = -1 + 6 = 5$.',
+          b: 'Errata: $y(0) = -1 + 4 = 3 \\neq 5$.',
+          c: 'Errata: $y\'(x) = -e^{-x} \\neq e^{-x}$.',
+          d: 'Errata: $y(0) = -1 + 5 = 4 \\neq 5$ (dimentica che $e^0 = 1$, non $0$).'
+        }
+      },
+      {
+        id: 'S08-08',
+        week: '08',
+        number: 8,
+        question: 'Sia $u: (a,b) \\to \\mathbb{R}^n$ una soluzione dell\'equazione differenziale $u\' = f(t,u)$. Quale delle seguenti affermazioni è vera?',
+        options: [
+          { label: 'a', text: 'Ogni soluzione è necessariamente massimale' },
+          { label: 'b', text: 'Una soluzione è massimale se non ammette prolungamenti propri' },
+          { label: 'c', text: 'Ogni soluzione massimale è definita su tutto $\\mathbb{R}$' },
+          { label: 'd', text: 'Ogni soluzione massimale è limitata' }
+        ],
+        correct: 'b',
+        generalExplanation: 'Una soluzione $u$ definita su $I$ si dice massimale se non esiste alcuna altra soluzione $\\tilde{u}$ definita su un intervallo strettamente più grande $J \\supsetneq I$ che coincida con $u$ su $I$.',
+        optionExplanations: {
+          a: 'Errata: restringendo una soluzione a un sottointervallo più piccolo si ottiene una soluzione non massimale.',
+          b: 'Corretta: è la definizione stessa di soluzione massimale.',
+          c: 'Errata: controesempio $u\' = u^2, u(0)=1$, massimale su $(-\\infty, 1)$.',
+          d: 'Errata: ad esempio $u(t) = e^t$ è massimale su $\\mathbb{R}$ ma illimitata.'
+        }
+      },
+      {
+        id: 'S08-09',
+        week: '08',
+        number: 9,
+        question: 'Sia $x\'\'\' + 3x\' - 5 = 0$ un\'equazione differenziale nella funzione incognita $x(t)$. Come si classifica?',
+        options: [
+          { label: 'a', text: 'Lineare, del terzo ordine, omogenea, a coefficienti costanti' },
+          { label: 'b', text: 'Lineare, del terzo ordine, non omogenea, a coefficienti costanti' },
+          { label: 'c', text: 'Non lineare, del terzo ordine, a coefficienti costanti' },
+          { label: 'd', text: 'Lineare, del secondo ordine, non omogenea' }
+        ],
+        correct: 'b',
+        generalExplanation: 'Portando il termine noto a destra si scrive $x\'\'\' + 3x\' = 5$: l\'ordine massimo è $3$, è lineare in $x$, i coefficienti sono costanti ($1, 0, 3, 0$) e il termine forzante $5 \\neq 0$ la rende non omogenea.',
+        optionExplanations: {
+          a: 'Errata: per essere omogenea il termine noto dovrebbe essere $0$, non $5$.',
+          b: 'Corretta: soddisfa tutte e quattro le proprietà.',
+          c: 'Errata: la costante $-5$ non dipende da $x$, quindi non viola la linearità.',
+          d: 'Errata: compare la derivata terza $x\'\'\'$, quindi è del terzo ordine.'
+        }
+      },
+      {
+        id: 'S08-10',
+        week: '08',
+        number: 10,
+        question: 'Data l\'equazione differenziale $u\'\'\' - 4u\' = 0$, qual è la forma generale delle soluzioni, con $a, b, c \\in \\mathbb{R}$ costanti arbitrarie?',
+        options: [
+          { label: 'a', text: '$u(t) = a + b e^{2t} + c e^{-2t}$' },
+          { label: 'b', text: '$u(t) = a + b e^{4t} + c e^{-4t}$' },
+          { label: 'c', text: '$u(t) = a + b\\cos(2t) + c\\sin(2t)$' },
+          { label: 'd', text: '$u(t) = a + bt + ct^2$' }
+        ],
+        correct: 'a',
+        generalExplanation: 'L\'equazione caratteristica è $\\lambda^3 - 4\\lambda = \\lambda(\\lambda - 2)(\\lambda + 2) = 0$, che ha tre radici reali distinte $\\lambda_1 = 0, \\lambda_2 = 2, \\lambda_3 = -2$. La combinazione lineare delle corrispondenti esponenziali $e^{0\\cdot t} = 1$, $e^{2t}$ ed $e^{-2t}$ dà l\'integrale generale.',
+        optionExplanations: {
+          a: 'Corretta: corrisponde alle radici $\\lambda = 0, 2, -2$.',
+          b: 'Errata: usa $\\pm 4$ invece di $\\pm\\sqrt{4} = \\pm 2$.',
+          c: 'Errata: corrisponde a $u\'\'\' + 4u\' = 0$ (radici immaginarie $\\pm 2i$).',
+          d: 'Errata: corrisponde a $u\'\'\' = 0$ (radice $\\lambda = 0$ con molteplicità $3$).'
+        }
+      },
+      {
+        id: 'S08-11',
+        week: '08',
+        number: 11,
+        question: 'Si consideri il problema di Cauchy $y\' = f(t,y)$ con $y(0) = 0$. In quale dei seguenti casi NON sono soddisfatte le ipotesi del teorema di Cauchy-Lipschitz di esistenza e unicità locale?',
+        options: [
+          { label: 'a', text: '$f(t,y) = y^3$' },
+          { label: 'b', text: '$f(t,y) = \\cos(y)$' },
+          { label: 'c', text: '$f(t,y) = \\sqrt{|y|}$' },
+          { label: 'd', text: '$f(t,y) = t^2 y$' }
+        ],
+        correct: 'c',
+        generalExplanation: 'La funzione $f(t,y) = \\sqrt{|y|}$ ha rapporto incrementale $\\frac{\\sqrt{|y|} - 0}{|y - 0|} = \\frac{1}{\\sqrt{|y|}} \\to +\\infty$ per $y \\to 0$, quindi non è localmente Lipschitziana rispetto a $y$ in alcun intorno di $y_0 = 0$.',
+        optionExplanations: {
+          a: 'Errata: $y^3$ è di classe $C^\\infty$, quindi localmente Lipschitziana in $y$.',
+          b: 'Errata: $\\cos(y)$ è $C^\\infty$ e globalmente Lipschitziana in $y$.',
+          c: 'Corretta: non è Lipschitziana in $y = 0$ (infatti ammette sia $y(t) \\equiv 0$ sia $y(t) = t^2/4$ per $t \\ge 0$).',
+          d: 'Errata: $t^2 y$ è lineare in $y$ e $C^\\infty$, quindi localmente Lipschitziana.'
+        }
+      },
+      {
+        id: 'S08-12',
+        week: '08',
+        number: 12,
+        question: 'Data l\'equazione differenziale $u\'\'\' + 9u\' = 0$ e $a, b, c \\in \\mathbb{R}$ costanti arbitrarie, qual è la forma generale delle soluzioni?',
+        options: [
+          { label: 'a', text: '$u(t) = a + b e^{3t} + c e^{-3t}$' },
+          { label: 'b', text: '$u(t) = a + b\\cos(9t) + c\\sin(9t)$' },
+          { label: 'c', text: '$u(t) = a + bt + ct^2$' },
+          { label: 'd', text: '$u(t) = a + b\\cos(3t) + c\\sin(3t)$' }
+        ],
+        correct: 'd',
+        generalExplanation: 'L\'equazione caratteristica è $\\lambda^3 + 9\\lambda = \\lambda(\\lambda^2 + 9) = 0$, con radici $\\lambda_1 = 0$ e $\\lambda_{2,3} = \\pm 3i$. Le soluzioni reali fondamentali sono $1$, $\\cos(3t)$ e $\\sin(3t)$.',
+        optionExplanations: {
+          a: 'Errata: corrisponde a $u\'\'\' - 9u\' = 0$ (radici reali $\\pm 3$).',
+          b: 'Errata: non estrae la radice quadrata di $9$.',
+          c: 'Errata: corrisponde a $u\'\'\' = 0$.',
+          d: 'Corretta: corrisponde alle radici $\\lambda = 0$ e $\\lambda = \\pm 3i$.'
+        }
+      },
+      {
+        id: 'S08-13',
+        week: '08',
+        number: 13,
+        question: 'Dato un problema di Cauchy $y\' = f(t,y)$ con $y(t_0) = y_0$, quale delle seguenti affermazioni è FALSA?',
+        options: [
+          { label: 'a', text: 'La continuità di $f$ in un intorno del dato iniziale garantisce l\'esistenza locale di almeno una soluzione' },
+          { label: 'b', text: 'Una soluzione massimale può essere definita su un intervallo limitato' },
+          { label: 'c', text: 'L\'esistenza e l\'unicità locale implicano necessariamente l\'esistenza globale' },
+          { label: 'd', text: 'La continuità di $f$ e la sua Lipschitzianità locale rispetto a $y$ garantiscono l\'esistenza e l\'unicità locale' }
+        ],
+        correct: 'c',
+        generalExplanation: 'Anche in presenza di funzioni $f$ regolarissime ($C^\\infty$), come $f(t,y) = 1 + y^2$ con $y(0) = 0$, la soluzione può divergere a $\\pm\\infty$ in un tempo finito (qui $y(t) = \\tan t$ su $(-\\pi/2, \\pi/2)$).',
+        optionExplanations: {
+          a: 'Vero: è il Teorema di esistenza di Peano.',
+          b: 'Vero: ad esempio $y\' = 1 + y^2, y(0) = 0$ ha intervallo massimale $(-\\pi/2, \\pi/2)$, che è limitato.',
+          c: 'Falso (risposta corretta): l\'esistenza locale non impedisce il fenomeno del blow-up in tempo finito.',
+          d: 'Vero: è il Teorema di Cauchy-Lipschitz locale.'
+        }
+      },
+      {
+        id: 'S08-14',
+        week: '08',
+        number: 14,
+        question: 'Data l\'equazione differenziale omogenea a coefficienti costanti $y\'\' + 4y\' + 13y = 0$, quale delle seguenti coppie costituisce un sistema fondamentale di soluzioni nel campo complesso?',
+        options: [
+          { label: 'a', text: '$e^{(-2+3i)x}, \\; e^{(-2-3i)x}$' },
+          { label: 'b', text: '$e^{3x}, \\; e^{-3x}$' },
+          { label: 'c', text: '$e^{-2x}, \\; x e^{-2x}$' },
+          { label: 'd', text: '$e^{-3x}\\cos(2x), \\; e^{-3x}\\sin(2x)$' }
+        ],
+        correct: 'a',
+        generalExplanation: 'Le radici dell\'equazione caratteristica $\\lambda^2 + 4\\lambda + 13 = 0$ sono $\\lambda = -2 \\pm \\sqrt{4 - 13} = -2 \\pm \\sqrt{-9} = -2 \\pm 3i$. Nel campo complesso, due radici distinte $\\lambda_1, \\lambda_2$ generano il sistema fondamentale $\\{e^{\\lambda_1 x}, e^{\\lambda_2 x}\\}$.',
+        optionExplanations: {
+          a: 'Corretta: sono le due funzioni esponenziali complesse associate a $\\lambda = -2 \\pm 3i$.',
+          b: 'Errata: ignora la parte reale $-2$ e tratta $\\pm 3i$ come reali.',
+          c: 'Errata: vale nel caso di radice doppia $\\lambda = -2$ (cioè per $y\'\' + 4y\' + 4y = 0$).',
+          d: 'Errata: scambia parte reale e parte immaginaria e dà la base reale anziché quella esponenziale complessa.'
+        },
+        modifiedNote: 'Ripulita formattazione dell\'esponente complesso corrotta dall\'OCR nel PDF originale.'
+      },
+      {
+        id: 'S08-15',
+        week: '08',
+        number: 15,
+        question: 'La soluzione del problema di Cauchy $\\begin{cases} y\' = e^{-2x} \\\\ y(0) = 4 \\end{cases}$ è:',
+        options: [
+          { label: 'a', text: '$y = -e^{-2x} + 5$' },
+          { label: 'b', text: '$y = -\\frac{1}{2}e^{-2x} + \\frac{9}{2}$' },
+          { label: 'c', text: '$y = \\frac{1}{2}e^{-2x} + \\frac{7}{2}$' },
+          { label: 'd', text: '$y = -\\frac{1}{2}e^{-2x} + 4$' }
+        ],
+        correct: 'b',
+        generalExplanation: 'Integrando si ottiene $y(x) = \\int e^{-2x}\\,dx = -\\frac{1}{2}e^{-2x} + c$. Imponendo $y(0) = 4$: $-\\frac{1}{2} + c = 4 \\implies c = \\frac{9}{2}$.',
+        optionExplanations: {
+          a: 'Errata: dimentica il fattore $\\frac{1}{2}$ integrando $e^{-2x}$.',
+          b: 'Corretta: $y\'(x) = e^{-2x}$ e $y(0) = -1/2 + 9/2 = 4$.',
+          c: 'Errata: sbaglia il segno nella primitiva di $e^{-2x}$ ($y\' = -e^{-2x}$).',
+          d: 'Errata: $y(0) = -1/2 + 4 = 7/2 \\neq 4$.'
+        }
+      },
+      {
+        id: 'S08-16',
+        week: '08',
+        number: 16,
+        question: 'La soluzione massimale del problema di Cauchy $\\begin{cases} y\' = y^2 \\\\ y(0) = 2 \\end{cases}$ è:',
+        options: [
+          { label: 'a', text: '$y(t) = \\frac{2}{1+2t}, \\quad \\forall t \\in (-\\infty, 1/2)$' },
+          { label: 'b', text: '$y(t) = \\frac{1}{1-2t}, \\quad \\forall t \\in (-\\infty, 1/2)$' },
+          { label: 'c', text: '$y(t) = \\frac{2}{1-2t}, \\quad \\forall t \\in (-\\infty, 1/2)$' },
+          { label: 'd', text: '$y(t) = \\frac{2}{1-2t}, \\quad \\forall t \\in (1/2, +\\infty)$' }
+        ],
+        correct: 'c',
+        generalExplanation: 'Separando le variabili: $\\int \\frac{dy}{y^2} = \\int dt \\implies -\\frac{1}{y} = t + c$. Da $y(0) = 2$ segue $c = -\\frac{1}{2}$, quindi $\\frac{1}{y} = \\frac{1}{2} - t = \\frac{1 - 2t}{2} \\implies y(t) = \\frac{2}{1 - 2t}$. Poiché l\'istante iniziale $t_0 = 0$ appartiene a $(-\\infty, 1/2)$ e per $t \\to (1/2)^-$ si ha $y(t) \\to +\\infty$, l\'intervallo massimale è $(-\\infty, 1/2)$.',
+        optionExplanations: {
+          a: 'Errata: ha il segno sbagliato al denominatore (ha asintoto in $t = -1/2$).',
+          b: 'Errata: soddisfa $y(0) = 1$, non $y(0) = 2$.',
+          c: 'Corretta: soddisfa l\'EDO, il dato iniziale $y(0) = 2$ ed è definita sul più grande intervallo contenente $t_0 = 0$.',
+          d: 'Errata: l\'intervallo $(1/2, +\\infty)$ non contiene l\'istante iniziale $t_0 = 0$.'
+        }
+      },
+      {
+        id: 'S08-17',
+        week: '08',
+        number: 17,
+        question: 'Si consideri l\'equazione differenziale lineare non omogenea $y\'\' - 3y\' + 2y = e^x$. Quale delle seguenti funzioni è una soluzione particolare dell\'equazione?',
+        options: [
+          { label: 'a', text: '$y_p(x) = -x e^x$' },
+          { label: 'b', text: '$y_p(x) = x e^x$' },
+          { label: 'c', text: '$y_p(x) = \\frac{1}{2}e^x$' },
+          { label: 'd', text: '$y_p(x) = -x^2 e^x$' }
+        ],
+        correct: 'a',
+        generalExplanation: 'Il polinomio caratteristico $\\lambda^2 - 3\\lambda + 2 = (\\lambda - 1)(\\lambda - 2) = 0$ ha $\\lambda = 1$ come radice semplice, che coincide con l\'esponente del termine forzante $e^{1\\cdot x}$ (caso di risonanza). Si cerca dunque $y_p(x) = A x e^x$: calcolando $y_p\' = A(1+x)e^x$ e $y_p\'\' = A(2+x)e^x$ e sostituendo nell\'equazione si ottiene $A[(2+x) - 3(1+x) + 2x]e^x = -A e^x = e^x \\implies A = -1$.',
+        optionExplanations: {
+          a: 'Corretta: sostituendo $y_p(x) = -xe^x$ si ottiene identicamente $e^x$.',
+          b: 'Errata: errore di segno nel calcolo di $P\'(1) = 2(1) - 3 = -1$.',
+          c: 'Errata: non tiene conto che $\\lambda = 1$ è radice del polinomio caratteristico ($e^x$ è soluzione dell\'omogenea).',
+          d: 'Errata: moltiplica per $x^2$ come se $\\lambda = 1$ fosse una radice doppia, mentre ha molteplicità $1$.'
+        },
+        modifiedNote: 'Sostituita domanda fuori argomento (sul sostegno delle curve di Settimana 06) con un quesito pertinente sulla ricerca di soluzione particolare con risonanza.'
+      },
+      {
+        id: 'S08-18',
+        week: '08',
+        number: 18,
+        question: 'Sia $x\'\'\' + a^2 = 0$, con $a \\in \\mathbb{R}$ e $a \\neq 0$, un\'equazione differenziale nella funzione incognita $x(t)$. Come si classifica?',
+        options: [
+          { label: 'a', text: 'Lineare, del terzo ordine, non omogenea, a coefficienti costanti' },
+          { label: 'b', text: 'Lineare, del terzo ordine, omogenea, a coefficienti variabili' },
+          { label: 'c', text: 'Non lineare, del terzo ordine, a coefficienti costanti' },
+          { label: 'd', text: 'Lineare, del secondo ordine, non omogenea, a coefficienti costanti' }
+        ],
+        correct: 'a',
+        generalExplanation: 'Attenzione al trabocchetto: $a^2$ è una costante reale (un parametro), non il quadrato della funzione incognita $x(t)$. Pertanto $x\'\'\' = -a^2$ è lineare in $x$, del terzo ordine, a coefficienti costanti e non omogenea (poiché $a \\neq 0 \\implies -a^2 \\neq 0$).',
+        optionExplanations: {
+          a: 'Corretta: $a^2$ funge da termine forzante costante non nullo.',
+          b: 'Errata: non è omogenea perché $a^2 \\neq 0$, e non ha coefficienti variabili.',
+          c: 'Errata: confonde il parametro $a^2$ con la funzione incognita $x^2$.',
+          d: 'Errata: l\'ordine massimo di derivazione è $3$ ($x\'\'\'$), non $2$.'
+        }
+      },
+      {
+        id: 'S08-19',
+        week: '08',
+        number: 19,
+        question: 'Data l\'equazione differenziale $u\'\'\' - 2u\'\' = 0$, qual è la forma generale delle soluzioni, con $a, b, c \\in \\mathbb{R}$ costanti arbitrarie?',
+        options: [
+          { label: 'a', text: '$u(t) = a + bt + c e^{2t}$' },
+          { label: 'b', text: '$u(t) = a + b e^{2t} + c e^{-2t}$' },
+          { label: 'c', text: '$u(t) = a + b e^{2t} + c t e^{2t}$' },
+          { label: 'd', text: '$u(t) = a + b\\cos(2t) + c\\sin(2t)$' }
+        ],
+        correct: 'a',
+        generalExplanation: 'L\'equazione caratteristica è $\\lambda^3 - 2\\lambda^2 = \\lambda^2(\\lambda - 2) = 0$. La radice $\\lambda = 0$ ha molteplicità algebrica $2$ (generando $1$ e $t$), mentre $\\lambda = 2$ ha molteplicità $1$ (generando $e^{2t}$).',
+        optionExplanations: {
+          a: 'Corretta: corrisponde alle radici $\\lambda = 0$ (doppia) e $\\lambda = 2$ (semplice).',
+          b: 'Errata: corrisponde a $u\'\'\' - 4u\' = 0$ (radici $0, 2, -2$).',
+          c: 'Errata: tratta $\\lambda = 2$ come radice doppia e $\\lambda = 0$ come semplice (cioè $u\'\'\' - 4u\'\' + 4u\' = 0$).',
+          d: 'Errata: corrisponde a $u\'\'\' + 4u\' = 0$.'
+        },
+        modifiedNote: 'Sostituita ripetizione di Q10 ($u\'\'\' - u\' = 0$, identico metodo a radici reali distinte) con il caso di radice caratteristica multipla ($u\'\'\' - 2u\'\' = 0$).'
+      },
+      {
+        id: 'S08-20',
+        week: '08',
+        number: 20,
+        question: 'Si consideri il problema di Cauchy $y\' = y(1-y)$ con $y(0) = \\frac{1}{2}$. Senza risolvere esplicitamente l\'equazione, cosa si può affermare con certezza sulla sua soluzione massimale $y(t)$?',
+        options: [
+          { label: 'a', text: 'È definita solo su un intervallo limitato, poiché $f(y) = y(1-y)$ non è globalmente Lipschitziana su $\\mathbb{R}$' },
+          { label: 'b', text: 'È definita su tutto $\\mathbb{R}$ e soddisfa $0 < y(t) < 1$ per ogni $t \\in \\mathbb{R}$' },
+          { label: 'c', text: 'Raggiunge il valore $y = 1$ in un tempo finito $T > 0$ e poi rimane costante' },
+          { label: 'd', text: 'Assume valori negativi per $t$ sufficientemente piccolo ($t \\to -\\infty$)' }
+        ],
+        correct: 'b',
+        generalExplanation: 'Le rette $y \\equiv 0$ e $y \\equiv 1$ sono soluzioni stazionarie (di equilibrio). Poiché $f(y) = y(1-y) \\in C^\\infty(\\mathbb{R})$, vale l\'unicità globale: nessuna soluzione può intersecare le soluzioni stazionarie. Essendo $0 < y(0) = \\frac{1}{2} < 1$, la soluzione rimane intrappolata in $(0,1)$ per ogni $t$ del suo intervallo massimale; essendo limitata, non può esplodere e quindi esiste su tutto $\\mathbb{R}$.',
+        optionExplanations: {
+          a: 'Errata: la Lipschitzianità globale è sufficiente ma non necessaria; qui la soluzione resta confinata in $(0,1)$ dove $f$ è Lipschitziana.',
+          b: 'Corretta: segue dal confronto con le soluzioni stazionarie $y=0$ e $y=1$ e dal teorema di unicità.',
+          c: 'Errata: se toccasse $y = 1$ in tempo finito $T$, violerebbe l\'unicità del problema di Cauchy con dato $y(T) = 1$.',
+          d: 'Errata: non può attraversare l\'equilibrio $y = 0$.'
+        }
+      },
+      {
+        id: 'S08-21',
+        week: '08',
+        number: 21,
+        question: 'Dato un problema di Cauchy $y\' = f(x,y)$ con $y(x_0) = y_0$, cosa si può affermare con certezza sulle sue soluzioni?',
+        options: [
+          { label: 'a', text: 'Se $f$ è continua in un intorno di $(x_0, y_0)$, allora esiste ed è unica la soluzione locale dell\'equazione' },
+          { label: 'b', text: 'Se vale il teorema di esistenza e unicità locale, allora $f(x,y) = 0$ è sempre una soluzione' },
+          { label: 'c', text: 'L\'intervallo massimale di definizione delle soluzioni è sempre limitato' },
+          { label: 'd', text: 'Se $f$ è continua su $\\mathbb{R}^2$ e globalmente Lipschitziana in $y$ uniformemente rispetto a $x$, per il teorema di esistenza e unicità globale la soluzione massimale è definita su tutto $\\mathbb{R}$ (intervallo illimitato)' }
+        ],
+        correct: 'd',
+        generalExplanation: 'È il teorema di esistenza e unicità globale (sublinearità / Lipschitzianità globale): impedisce la fuga all\'infinito della soluzione in tempo finito, garantendo che l\'intervallo massimale coincida con l\'intero intervallo di definizione della variabile indipendente.',
+        optionExplanations: {
+          a: 'Errata: la sola continuità garantisce l\'esistenza (Peano), non l\'unicità.',
+          b: 'Errata: $f(x,y) = 0$ è un luogo di punti stazionari (isoclina zero), non in generale una soluzione dell\'EDO.',
+          c: 'Errata: molte EDO hanno soluzioni globali definite su tutto $\\mathbb{R}$.',
+          d: 'Corretta: è l\'enunciato del teorema di esistenza e unicità globale su $\\mathbb{R}$.'
+        },
+        modifiedNote: 'Precisato il dominio $\\mathbb{R}^2$ nell\'enunciato dell\'opzione (d) per completo rigore matematico.'
+      }
+    ];
+
+    // ==========================================
+    // STATO APPLICATIVO E PERSISTENZA
+    // ==========================================
+    const STORAGE_KEY = 'analisi2_parziale2_quiz_v1';
+
+    let state = {
+      mode: 'study', // 'study' | 'exam'
+      filter: 'all', // 'all' | '05' | '06' | '07' | '08' | 'modified' | 'errors'
+      shuffleQuestions: false,
+      shuffleOptions: false,
+      showModifiedBadge: true,
+      answers: {}, // { [questionId]: 'a' | 'b' | 'c' | 'd' }
+      flagged: {}, // { [questionId]: true }
+      revealed: {}, // { [questionId]: true } (usato se l'utente clicca "Mostra spiegazione" senza rispondere)
+      optionOrders: {}, // { [questionId]: ['b','d','a','c'] }
+      questionOrder: QUESTIONS_DB.map(q => q.id),
+      currentQuestionId: QUESTIONS_DB[0].id,
+      examSubmitted: false,
+      examElapsedSeconds: 0
+    };
+
+    let timerInterval = null;
+    let confirmCallback = null;
+
+    // Carica stato da localStorage
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...state,
+            ...parsed,
+            // Assicura integrità della lista ID
+            questionOrder: Array.isArray(parsed.questionOrder) && parsed.questionOrder.length === QUESTIONS_DB.length
+              ? parsed.questionOrder
+              : QUESTIONS_DB.map(q => q.id)
+          };
+        }
+      } catch (e) {
+        console.warn('Impossibile leggere localStorage:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Impossibile salvare su localStorage:', e);
+      }
+    }
+
+    // Tema Chiaro / Scuro
+    function initTheme() {
+      const savedTheme = localStorage.getItem('analisi2_theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('analisi2_theme', isDark ? 'dark' : 'light');
+    }
+
+    // Utility Shuffle Fisher-Yates
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function applyQuestionOrdering() {
+      if (state.shuffleQuestions) {
+        state.questionOrder = shuffleArray(QUESTIONS_DB.map(q => q.id));
+      } else {
+        state.questionOrder = QUESTIONS_DB.map(q => q.id);
+      }
+    }
+
+    function ensureOptionOrder(questionId) {
+      if (!state.shuffleOptions) {
+        return ['a', 'b', 'c', 'd'];
+      }
+      if (!state.optionOrders[questionId]) {
+        state.optionOrders[questionId] = shuffleArray(['a', 'b', 'c', 'd']);
+        saveState();
+      }
+      return state.optionOrders[questionId];
+    }
+
+    // Restituisce l'array ordinato delle domande filtrate
+    function getFilteredQuestions() {
+      const qMap = new Map(QUESTIONS_DB.map(q => [q.id, q]));
+      const ordered = state.questionOrder.map(id => qMap.get(id)).filter(Boolean);
+
+      return ordered.filter(q => {
+        if (state.filter === 'all') return true;
+        if (['05', '06', '07', '08'].includes(state.filter)) return q.week === state.filter;
+        if (state.filter === 'modified') return Boolean(q.modifiedNote);
+        if (state.filter === 'errors') {
+          const ans = state.answers[q.id];
+          return ans !== undefined && ans !== q.correct;
+        }
+        return true;
+      });
+    }
+
+    // Rendering KaTeX sicuro su un elemento DOM
+    function typesetMath(element) {
+      if (!element || typeof renderMathInElement !== 'function') return;
+      try {
+        renderMathInElement(element, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true }
+          ],
+          throwOnError: false
+        });
+      } catch (err) {
+        console.error('Errore rendering KaTeX:', err);
+      }
+    }
+
+    // Gestione Timer Modalità Esame
+    function startExamTimer() {
+      stopExamTimer();
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        if (state.mode === 'exam' && !state.examSubmitted) {
+          state.examElapsedSeconds += 1;
+          updateTimerDisplay();
+          if (state.examElapsedSeconds % 5 === 0) saveState();
+        }
+      }, 1000);
+    }
+
+    function stopExamTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function updateTimerDisplay() {
+      const mins = String(Math.floor(state.examElapsedSeconds / 60)).padStart(2, '0');
+      const secs = String(state.examElapsedSeconds % 60).padStart(2, '0');
+      document.getElementById('examTimerText').textContent = `${mins}:${secs}`;
+    }
+
+    // Modale di conferma personalizzata (no alert/confirm)
+    function openConfirmModal(title, body, onConfirm) {
+      document.getElementById('confirmModalTitle').textContent = title;
+      document.getElementById('confirmModalBody').textContent = body;
+      confirmCallback = onConfirm;
+      const modal = document.getElementById('confirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('confirmModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      confirmCallback = null;
+    }
+
+    // Popola il Registro Modifiche PDF
+    function populateChangelogModal() {
+      const container = document.getElementById('changelogContent');
+      const modifiedList = QUESTIONS_DB.filter(q => Boolean(q.modifiedNote));
+      document.getElementById('modifiedCountBadge').textContent = modifiedList.length;
+
+      container.innerHTML = modifiedList.map(q => `
+        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="px-2 py-0.5 rounded bg-brand-600 text-white font-mono text-xs font-bold">${q.id}</span>
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${WEEK_LABELS[q.week]}</span>
+          </div>
+          <p class="text-xs sm:text-sm font-medium text-amber-800 dark:text-amber-300 mb-1.5">
+            ${q.modifiedNote}
+          </p>
+          <div class="text-xs text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-900/80 p-2.5 rounded-lg border border-slate-200/70 dark:border-slate-700/60">
+            ${q.question}
+          </div>
+        </div>
+      `).join('');
+      typesetMath(container);
+    }
+
+    // ==========================================
+    // RENDERING PRINCIPALE DELL'INTERFACCIA
+    // ==========================================
+    function renderAll() {
+      updateControlsUI();
+      updateStatsUI();
+
+      const filtered = getFilteredQuestions();
+      const emptyState = document.getElementById('emptyFilterState');
+      const questionCard = document.getElementById('questionCard');
+      const explanationPanel = document.getElementById('explanationPanel');
+
+      if (filtered.length === 0) {
+        emptyState.classList.remove('hidden');
+        questionCard.classList.add('hidden');
+        explanationPanel.classList.add('hidden');
+        renderGrid(filtered);
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      questionCard.classList.remove('hidden');
+
+      // Assicura che currentQuestionId sia dentro filtered
+      let currentIdx = filtered.findIndex(q => q.id === state.currentQuestionId);
+      if (currentIdx === -1) {
+        currentIdx = 0;
+        state.currentQuestionId = filtered[0].id;
+      }
+
+      const currentQ = filtered[currentIdx];
+      renderQuestion(currentQ, currentIdx, filtered.length);
+      renderGrid(filtered);
+      renderExamResultsBanner();
+    }
+
+    function updateControlsUI() {
+      // Mode pills
+      const btnStudy = document.getElementById('btnModeStudy');
+      const btnExam = document.getElementById('btnModeExam');
+      const timerBox = document.getElementById('examTimerBox');
+      const btnSubmitExam = document.getElementById('btnSubmitExam');
+      const btnShowExp = document.getElementById('btnShowExplanation');
+
+      if (state.mode === 'study') {
+        btnStudy.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-700 text-brand-600 dark:text-brand-300 shadow-sm';
+        btnExam.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+        timerBox.classList.add('hidden');
+        timerBox.classList.remove('flex');
+        btnSubmitExam.classList.add('hidden');
+        btnShowExp.classList.remove('hidden');
+      } else {
+        btnExam.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-700 text-brand-600 dark:text-brand-300 shadow-sm';
+        btnStudy.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+        timerBox.classList.remove('hidden');
+        timerBox.classList.add('flex');
+        if (!state.examSubmitted) {
+          btnSubmitExam.classList.remove('hidden');
+          btnShowExp.classList.add('hidden');
+        } else {
+          btnSubmitExam.classList.add('hidden');
+          btnShowExp.classList.remove('hidden');
+        }
+      }
+
+      // Filter buttons
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const f = btn.getAttribute('data-filter');
+        const active = f === state.filter;
+        if (active) {
+          btn.classList.add('ring-2', 'ring-brand-500', 'ring-offset-1', 'dark:ring-offset-slate-900');
+          if (!['modified', 'errors'].includes(f)) {
+            btn.className = 'filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-all bg-brand-600 text-white shadow-sm ring-2 ring-brand-500 ring-offset-1 dark:ring-offset-slate-900';
+          }
+        } else {
+          btn.classList.remove('ring-2', 'ring-brand-500', 'ring-offset-1', 'dark:ring-offset-slate-900');
+          if (!['modified', 'errors'].includes(f)) {
+            btn.className = 'filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-all bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+          }
+        }
+      });
+
+      // Checkboxes
+      document.getElementById('chkShuffleQuestions').checked = state.shuffleQuestions;
+      document.getElementById('chkShuffleOptions').checked = state.shuffleOptions;
+      document.getElementById('chkShowModifiedBadge').checked = state.showModifiedBadge;
+    }
+
+    function updateStatsUI() {
+      let correct = 0;
+      let wrong = 0;
+      let answered = 0;
+
+      for (const q of QUESTIONS_DB) {
+        const ans = state.answers[q.id];
+        if (ans !== undefined) {
+          answered++;
+          if (ans === q.correct) correct++;
+          else wrong++;
+        }
+      }
+
+      document.getElementById('statCorrect').textContent = state.mode === 'exam' && !state.examSubmitted ? '—' : correct;
+      document.getElementById('statWrong').textContent = state.mode === 'exam' && !state.examSubmitted ? '—' : wrong;
+      document.getElementById('statAnswered').textContent = answered;
+      document.getElementById('statTotal').textContent = QUESTIONS_DB.length;
+      document.getElementById('errorCountBadge').textContent = wrong;
+
+      const pct = Math.round((answered / QUESTIONS_DB.length) * 100);
+      document.getElementById('topProgressBar').style.width = `${pct}%`;
+    }
+
+    function renderQuestion(q, index, totalFiltered) {
+      document.getElementById('qBadgeId').textContent = q.id;
+      document.getElementById('qBadgeWeek').textContent = WEEK_LABELS[q.week];
+      document.getElementById('qPositionLabel').textContent = `Domanda ${index + 1} di ${totalFiltered}`;
+
+      // Badge & Banner Modifica PDF
+      const modBadge = document.getElementById('qBadgeModified');
+      const modBanner = document.getElementById('qModifiedBanner');
+      if (q.modifiedNote && state.showModifiedBadge) {
+        modBadge.classList.remove('hidden');
+        modBanner.classList.remove('hidden');
+        document.getElementById('qModifiedText').textContent = q.modifiedNote;
+      } else {
+        modBadge.classList.add('hidden');
+        modBanner.classList.add('hidden');
+      }
+
+      // Flag button state
+      const btnFlag = document.getElementById('btnFlagQuestion');
+      if (state.flagged[q.id]) {
+        btnFlag.className = 'p-2 rounded-xl border border-amber-400 bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 transition-colors';
+      } else {
+        btnFlag.className = 'p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-amber-50 dark:hover:bg-amber-950/40 hover:text-amber-600 dark:hover:text-amber-400 transition-colors';
+      }
+
+      // Question text
+      const qTextEl = document.getElementById('qText');
+      qTextEl.innerHTML = q.question;
+
+      // Options
+      const userAnswer = state.answers[q.id];
+      const showFeedback = (state.mode === 'study' && (userAnswer !== undefined || state.revealed[q.id]))
+                        || (state.mode === 'exam' && state.examSubmitted);
+
+      const optionOrder = ensureOptionOrder(q.id);
+      const displayLetters = ['A', 'B', 'C', 'D'];
+      const optionsContainer = document.getElementById('optionsContainer');
+
+      optionsContainer.innerHTML = optionOrder.map((origLabel, idx) => {
+        const optObj = q.options.find(o => o.label === origLabel);
+        const isSelected = userAnswer === origLabel;
+        const isCorrect = q.correct === origLabel;
+
+        let cardClass = 'border-slate-200 dark:border-slate-700/90 bg-white dark:bg-slate-800/40 hover:border-brand-400 dark:hover:border-brand-500 hover:bg-brand-50/30 dark:hover:bg-brand-950/20';
+        let badgeClass = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-600';
+        let statusTag = '';
+
+        if (showFeedback) {
+          if (isCorrect) {
+            cardClass = 'border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/40 dark:border-emerald-500/80';
+            badgeClass = 'bg-emerald-600 text-white border-emerald-600';
+            statusTag = '<span class="ml-auto shrink-0 px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 dark:bg-emerald-900/80 text-emerald-800 dark:text-emerald-200">✓ Esatta</span>';
+          } else if (isSelected && !isCorrect) {
+            cardClass = 'border-rose-500 bg-rose-50/80 dark:bg-rose-950/40 dark:border-rose-500/80';
+            badgeClass = 'bg-rose-600 text-white border-rose-600';
+            statusTag = '<span class="ml-auto shrink-0 px-2 py-0.5 rounded-md text-[11px] font-bold bg-rose-100 dark:bg-rose-900/80 text-rose-800 dark:text-rose-200">✗ La tua scelta</span>';
+          } else {
+            cardClass = 'border-slate-200/70 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/30 opacity-75';
+          }
+        } else if (isSelected) {
+          cardClass = 'border-brand-600 bg-brand-50/70 dark:bg-brand-950/40 dark:border-brand-500 ring-1 ring-brand-500';
+          badgeClass = 'bg-brand-600 text-white border-brand-600';
+        }
+
+        const shownLetter = state.shuffleOptions ? `${displayLetters[idx]}` : origLabel.toUpperCase();
+
+        return `
+          <button type="button" data-option="${origLabel}" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition-all flex items-center gap-3.5 cursor-pointer ${cardClass}">
+            <span class="w-8 h-8 rounded-lg border font-mono text-xs sm:text-sm font-bold flex items-center justify-center shrink-0 transition-colors ${badgeClass}">
+              ${shownLetter}
+            </span>
+            <div class="text-sm sm:text-base text-slate-800 dark:text-slate-100 leading-snug">
+              ${optObj.text}
+            </div>
+            ${statusTag}
+          </button>
+        `;
+      }).join('');
+
+      // Prev / Next buttons
+      document.getElementById('btnPrev').disabled = index === 0;
+      document.getElementById('btnNext').disabled = index === totalFiltered - 1;
+
+      // Explanation Panel
+      const explanationPanel = document.getElementById('explanationPanel');
+      if (showFeedback) {
+        explanationPanel.classList.remove('hidden');
+        renderExplanationPanel(q, userAnswer, optionOrder);
+      } else {
+        explanationPanel.classList.add('hidden');
+      }
+
+      // Typeset math on card + explanation
+      typesetMath(document.getElementById('questionCard'));
+      if (showFeedback) {
+        typesetMath(explanationPanel);
+      }
+    }
+
+    function renderExplanationPanel(q, userAnswer, optionOrder) {
+      const iconEl = document.getElementById('explanationStatusIcon');
+      const titleEl = document.getElementById('explanationTitle');
+      const correctPill = document.getElementById('correctAnswerPill');
+
+      if (userAnswer === undefined) {
+        iconEl.className = 'w-7 h-7 rounded-lg flex items-center justify-center text-sm font-bold bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300';
+        iconEl.textContent = 'i';
+        titleEl.textContent = 'Soluzione e Spiegazione Completa';
+      } else if (userAnswer === q.correct) {
+        iconEl.className = 'w-7 h-7 rounded-lg flex items-center justify-center text-sm font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300';
+        iconEl.textContent = '✓';
+        titleEl.textContent = 'Risposta Corretta! Ecco il procedimento completo';
+      } else {
+        iconEl.className = 'w-7 h-7 rounded-lg flex items-center justify-center text-sm font-bold bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300';
+        iconEl.textContent = '✗';
+        titleEl.textContent = 'Risposta Errata — Analizziamo perché';
+      }
+
+      correctPill.textContent = `Risposta esatta: (${q.correct})`;
+      document.getElementById('generalExplanationText').innerHTML = q.generalExplanation;
+
+      const listContainer = document.getElementById('optionExplanationsList');
+      listContainer.innerHTML = optionOrder.map(origLabel => {
+        const isCorrect = origLabel === q.correct;
+        const isUserChoice = origLabel === userAnswer;
+        const optText = q.options.find(o => o.label === origLabel).text;
+        const expText = q.optionExplanations[origLabel];
+
+        const boxStyle = isCorrect
+          ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/70'
+          : isUserChoice
+            ? 'bg-rose-50/70 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800/70'
+            : 'bg-slate-50/80 dark:bg-slate-800/40 border-slate-200/80 dark:border-slate-800';
+
+        const pillStyle = isCorrect
+          ? 'bg-emerald-600 text-white'
+          : isUserChoice
+            ? 'bg-rose-600 text-white'
+            : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300';
+
+        return `
+          <div class="p-3.5 rounded-xl border ${boxStyle} flex items-start gap-3">
+            <span class="w-6 h-6 rounded-md font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${pillStyle}">
+              ${origLabel.toUpperCase()}
+            </span>
+            <div class="text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+              <div class="font-semibold text-slate-900 dark:text-white mb-0.5">${optText}</div>
+              <div>${expText}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderGrid(filtered) {
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = filtered.map((q, idx) => {
+        const isCurrent = q.id === state.currentQuestionId;
+        const ans = state.answers[q.id];
+        const isFlagged = Boolean(state.flagged[q.id]);
+
+        let btnStyle = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+
+        if (ans !== undefined) {
+          if (state.mode === 'exam' && !state.examSubmitted) {
+            btnStyle = 'bg-brand-600 text-white font-bold';
+          } else if (ans === q.correct) {
+            btnStyle = 'bg-emerald-500 text-white font-bold';
+          } else {
+            btnStyle = 'bg-rose-500 text-white font-bold';
+          }
+        }
+
+        const currentRing = isCurrent ? 'ring-2 ring-offset-2 ring-brand-500 dark:ring-offset-slate-900 scale-105' : '';
+        const flagBorder = isFlagged ? 'border-2 border-amber-400' : 'border border-transparent';
+
+        return `
+          <button type="button" data-qid="${q.id}" title="${q.id}" class="grid-q-btn h-9 rounded-lg font-mono text-xs transition-all flex items-center justify-center ${btnStyle} ${currentRing} ${flagBorder}">
+            ${idx + 1}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderExamResultsBanner() {
+      const banner = document.getElementById('examResultsBanner');
+      if (state.mode !== 'exam' || !state.examSubmitted) {
+        banner.classList.add('hidden');
+        return;
+      }
+
+      banner.classList.remove('hidden');
+      let totalCorrect = 0;
+      const weekStats = {
+        '05': { total: 0, correct: 0, name: 'Sett. 05 (Fourier)' },
+        '06': { total: 0, correct: 0, name: 'Sett. 06 (Curve/Sup.)' },
+        '07': { total: 0, correct: 0, name: 'Sett. 07 (Forme Diff.)' },
+        '08': { total: 0, correct: 0, name: 'Sett. 08 (EDO)' }
+      };
+
+      for (const q of QUESTIONS_DB) {
+        weekStats[q.week].total++;
+        if (state.answers[q.id] === q.correct) {
+          totalCorrect++;
+          weekStats[q.week].correct++;
+        }
+      }
+
+      const score30 = Math.round((totalCorrect / QUESTIONS_DB.length) * 30);
+      const mins = Math.floor(state.examElapsedSeconds / 60);
+      const secs = state.examElapsedSeconds % 60;
+
+      document.getElementById('examGradeOut').textContent = `${score30}/30`;
+      document.getElementById('examSummaryText').textContent =
+        `Hai risposto correttamente a ${totalCorrect} domande su ${QUESTIONS_DB.length} (${Math.round((totalCorrect / QUESTIONS_DB.length) * 100)}%) in ${mins}m ${secs}s. Scorri le domande per leggere tutte le spiegazioni.`;
+
+      const breakdownEl = document.getElementById('examWeekBreakdown');
+      breakdownEl.innerHTML = Object.values(weekStats).map(w => {
+        const pct = Math.round((w.correct / w.total) * 100);
+        return `
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">${w.name}</div>
+            <div class="text-base font-extrabold text-slate-900 dark:text-white mt-0.5">
+              ${w.correct}/${w.total} <span class="text-xs font-medium text-brand-600 dark:text-brand-400">(${pct}%)</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==========================================
+    // GESTIONE EVENTI UTENTE
+    // ==========================================
+    function selectAnswer(optionLabel) {
+      if (state.mode === 'exam' && state.examSubmitted) return;
+      state.answers[state.currentQuestionId] = optionLabel;
+      saveState();
+      renderAll();
+    }
+
+    function navigateRelative(delta) {
+      const filtered = getFilteredQuestions();
+      if (filtered.length === 0) return;
+      const idx = filtered.findIndex(q => q.id === state.currentQuestionId);
+      const nextIdx = Math.max(0, Math.min(filtered.length - 1, idx + delta));
+      state.currentQuestionId = filtered[nextIdx].id;
+      saveState();
+      renderAll();
+    }
+
+    function bindEvents() {
+      // Theme toggle
+      document.getElementById('btnThemeToggle').addEventListener('click', toggleTheme);
+
+      // Mode switching
+      document.getElementById('btnModeStudy').addEventListener('click', () => {
+        if (state.mode === 'study') return;
+        state.mode = 'study';
+        stopExamTimer();
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('btnModeExam').addEventListener('click', () => {
+        if (state.mode === 'exam') return;
+        openConfirmModal(
+          'Avvia Modalità Esame',
+          'In modalità Esame le spiegazioni e l\'esito delle risposte sono nascosti fino alla consegna finale e viene avviato il cronometro. Vuoi azzerare le risposte precedenti per iniziare una simulazione pulita?',
+          () => {
+            state.mode = 'exam';
+            state.answers = {};
+            state.revealed = {};
+            state.examSubmitted = false;
+            state.examElapsedSeconds = 0;
+            state.filter = 'all';
+            saveState();
+            startExamTimer();
+            renderAll();
+          }
+        );
+      });
+
+      // Submit Exam
+      document.getElementById('btnSubmitExam').addEventListener('click', () => {
+        const answeredCount = Object.keys(state.answers).length;
+        const unanswered = QUESTIONS_DB.length - answeredCount;
+        const msg = unanswered > 0
+          ? `Hai ancora ${unanswered} domande senza risposta su ${QUESTIONS_DB.length}. Vuoi consegnare comunque e visualizzare il voto e le spiegazioni?`
+          : 'Hai risposto a tutte le 87 domande. Vuoi consegnare l\'esame e visualizzare il voto e le spiegazioni?';
+
+        openConfirmModal('Consegna Simulazione Esame', msg, () => {
+          state.examSubmitted = true;
+          stopExamTimer();
+          saveState();
+          renderAll();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      // Restart Exam
+      document.getElementById('btnRestartExam').addEventListener('click', () => {
+        state.answers = {};
+        state.revealed = {};
+        state.examSubmitted = false;
+        state.examElapsedSeconds = 0;
+        if (state.shuffleQuestions) applyQuestionOrdering();
+        state.optionOrders = {};
+        state.currentQuestionId = state.questionOrder[0];
+        saveState();
+        startExamTimer();
+        renderAll();
+      });
+
+      // Filter buttons
+      document.getElementById('topicFilterGroup').addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        state.filter = btn.getAttribute('data-filter');
+        const filtered = getFilteredQuestions();
+        if (filtered.length > 0 && !filtered.some(q => q.id === state.currentQuestionId)) {
+          state.currentQuestionId = filtered[0].id;
+        }
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('btnBackToAll').addEventListener('click', () => {
+        state.filter = 'all';
+        saveState();
+        renderAll();
+      });
+
+      // Checkboxes
+      document.getElementById('chkShuffleQuestions').addEventListener('change', (e) => {
+        state.shuffleQuestions = e.target.checked;
+        applyQuestionOrdering();
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('chkShuffleOptions').addEventListener('change', (e) => {
+        state.shuffleOptions = e.target.checked;
+        if (!state.shuffleOptions) {
+          state.optionOrders = {};
+        }
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('chkShowModifiedBadge').addEventListener('change', (e) => {
+        state.showModifiedBadge = e.target.checked;
+        saveState();
+        renderAll();
+      });
+
+      // Option click delegation
+      document.getElementById('optionsContainer').addEventListener('click', (e) => {
+        const btn = e.target.closest('.option-btn');
+        if (!btn) return;
+        selectAnswer(btn.getAttribute('data-option'));
+      });
+
+      // Prev / Next
+      document.getElementById('btnPrev').addEventListener('click', () => navigateRelative(-1));
+      document.getElementById('btnNext').addEventListener('click', () => navigateRelative(1));
+
+      // Flag question
+      document.getElementById('btnFlagQuestion').addEventListener('click', () => {
+        if (state.flagged[state.currentQuestionId]) {
+          delete state.flagged[state.currentQuestionId];
+        } else {
+          state.flagged[state.currentQuestionId] = true;
+        }
+        saveState();
+        renderAll();
+      });
+
+      // Show explanation manually
+      document.getElementById('btnShowExplanation').addEventListener('click', () => {
+        state.revealed[state.currentQuestionId] = true;
+        saveState();
+        renderAll();
+      });
+
+      // Grid navigation
+      document.getElementById('questionGrid').addEventListener('click', (e) => {
+        const btn = e.target.closest('.grid-q-btn');
+        if (!btn) return;
+        state.currentQuestionId = btn.getAttribute('data-qid');
+        saveState();
+        renderAll();
+        // Su mobile chiudi il drawer
+        const sidebar = document.getElementById('navigatorSidebar');
+        if (window.innerWidth < 1024) {
+          sidebar.classList.add('hidden');
+          sidebar.classList.remove('fixed', 'inset-0', 'z-40', 'm-3');
+        }
+      });
+
+      // Mobile drawer toggle
+      document.getElementById('btnToggleDrawer').addEventListener('click', () => {
+        const sidebar = document.getElementById('navigatorSidebar');
+        const isHidden = sidebar.classList.contains('hidden');
+        if (isHidden) {
+          sidebar.classList.remove('hidden');
+          sidebar.classList.add('fixed', 'inset-0', 'z-40', 'm-3');
+        } else {
+          sidebar.classList.add('hidden');
+          sidebar.classList.remove('fixed', 'inset-0', 'z-40', 'm-3');
+        }
+      });
+
+      document.getElementById('btnCloseDrawerMobile').addEventListener('click', () => {
+        const sidebar = document.getElementById('navigatorSidebar');
+        sidebar.classList.add('hidden');
+        sidebar.classList.remove('fixed', 'inset-0', 'z-40', 'm-3');
+      });
+
+      // Reset progress
+      document.getElementById('btnResetProgress').addEventListener('click', () => {
+        openConfirmModal(
+          'Azzera tutti i progressi',
+          'Vuoi cancellare tutte le risposte date, i contrassegni di ripasso e azzerare il punteggio?',
+          () => {
+            state.answers = {};
+            state.flagged = {};
+            state.revealed = {};
+            state.optionOrders = {};
+            state.examSubmitted = false;
+            state.examElapsedSeconds = 0;
+            state.filter = 'all';
+            applyQuestionOrdering();
+            state.currentQuestionId = state.questionOrder[0];
+            saveState();
+            if (state.mode === 'exam') startExamTimer();
+            renderAll();
+          }
+        );
+      });
+
+      // Changelog Modal
+      const changelogModal = document.getElementById('changelogModal');
+      document.getElementById('btnChangelogModal').addEventListener('click', () => {
+        changelogModal.classList.remove('hidden');
+        changelogModal.classList.add('flex');
+      });
+      ['btnCloseChangelog', 'btnCloseChangelogFooter'].forEach(id => {
+        document.getElementById(id).addEventListener('click', () => {
+          changelogModal.classList.add('hidden');
+          changelogModal.classList.remove('flex');
+        });
+      });
+
+      // Confirm Modal buttons
+      document.getElementById('btnConfirmCancel').addEventListener('click', closeConfirmModal);
+      document.getElementById('btnConfirmOk').addEventListener('click', () => {
+        const cb = confirmCallback;
+        closeConfirmModal();
+        if (typeof cb === 'function') cb();
+      });
+
+      // Keyboard shortcuts
+      document.addEventListener('keydown', (e) => {
+        // Ignora se una modale è aperta o se il focus è su input
+        if (!changelogModal.classList.contains('hidden') || !document.getElementById('confirmModal').classList.contains('hidden')) {
+          if (e.key === 'Escape') {
+            changelogModal.classList.add('hidden');
+            changelogModal.classList.remove('flex');
+            closeConfirmModal();
+          }
+          return;
+        }
+        if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+
+        const key = e.key.toLowerCase();
+        if (key === 'arrowright') {
+          e.preventDefault();
+          navigateRelative(1);
+        } else if (key === 'arrowleft') {
+          e.preventDefault();
+          navigateRelative(-1);
+        } else if (['a', 'b', 'c', 'd', '1', '2', '3', '4'].includes(key)) {
+          const mapIdx = { a: 0, '1': 0, b: 1, '2': 1, c: 2, '3': 2, d: 3, '4': 3 };
+          const idx = mapIdx[key];
+          const optionOrder = ensureOptionOrder(state.currentQuestionId);
+          if (optionOrder[idx]) {
+            selectAnswer(optionOrder[idx]);
+          }
+        }
+      });
+    }
+
+    // Bootstrap
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      loadState();
+      populateChangelogModal();
+      bindEvents();
+      if (state.mode === 'exam' && !state.examSubmitted) {
+        startExamTimer();
+      }
+      renderAll();
+    });
+
+    // Riesegue KaTeX al caricamento completo degli script defer
+    window.addEventListener('load', () => {
+      renderAll();
+      populateChangelogModal();
+    });
+  </script>
+</body>
+</html>
